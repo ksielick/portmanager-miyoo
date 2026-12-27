@@ -9,10 +9,10 @@ The agent that ends a session rewrites this section (rules: the `handheld-ports`
 
 - Updated: 2026-12-27, claude (v1.2.16: updates and notes per game)
 - Branch: `main`
-- In progress: v1.2.16 is committed locally and tested in the emulator; the owner decides on the push and the tag
+- In progress: nothing. v1.2.16 (updates and notes per game) is released
 - Uncommitted files left in the working tree: none
 - Review wanted: nothing
-- Next step: after the owner's yes push `main`, check the `releases-index` run, tag v1.2.16. Then try it and the new games on the console (not done yet). The right ROMs of all
+- Next step: try v1.2.16 and the new games on the console (not done yet). The right ROMs of all
   nine miyoo64 games are in their folders on the card since 2026-12-27
 
 ## Updates and notes per game (2026-12-27, for v1.2.16)
