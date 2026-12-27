@@ -7,13 +7,34 @@ Newest first within each section. Plan: `PLAN.md`; catalog format: `CATALOG.md`.
 The agent that ends a session rewrites this section (rules: the `handheld-ports` skill,
 "Working alongside the other agent").
 
-- Updated: 2026-12-27, claude (new miyoo64 games as pull requests; v1.2.15: the release list)
+- Updated: 2026-12-27, claude (v1.2.16: updates and notes per game)
 - Branch: `main`
-- In progress: nothing. v1.2.14 (catalog-only) and v1.2.15 (the release list) are released
+- In progress: v1.2.16 is committed locally and tested in the emulator; the owner decides on the push and the tag
 - Uncommitted files left in the working tree: none
 - Review wanted: nothing
-- Next step: try v1.2.15 and the new games on the console (not done yet). The right ROMs of all
+- Next step: after the owner's yes push `main`, check the `releases-index` run, tag v1.2.16. Then try it and the new games on the console (not done yet). The right ROMs of all
   nine miyoo64 games are in their folders on the card since 2026-12-27
+
+## Updates and notes per game (2026-12-27, for v1.2.16)
+
+- Owner: mr-finster's notes cover every game even when one was updated. The files say what changed:
+  an unchanged game's zip is byte for byte the same in the next release (1.6.0 -> 1.6.1: 3 of 23
+  changed; 1.5.1 -> 1.6.0: 5 of 21). 1.7.0 and 1.5.0 changed all of them.
+- `tools/releases_index.py` adds to each file of a repo with several ports (now only miyoo64):
+  - `same`: earlier releases with the same digest. A file put into a release over 10 minutes after
+    it came out doesn't count: whoever has that release may have the file before it (1.6.1
+    Majora's Mask, 1.4.8 five games).
+  - `notes`: `[[tag, text], ...]`, from the `CHANGELOG.md` on the author's main branch, only for
+    releases that changed the file; at most 5 releases, 4000 characters, 600 for a bullet. A bullet
+    counts by the games named before its first colon or full stop, or by "<game> 1.2.3" anywhere;
+    "Every game" and bullets that name none go to all; PAL ones to none. No changelog or another
+    format: no `notes`, and Port Manager shows the release's own as before.
+  - The list grew from 83 to 140 KB. v1.2.15 ignores the new fields.
+- Port Manager (`has_update()`, `port_notes()`): the installed file's digest is the second line of
+  `.pm_version` (older versions read the first line only; `.miyoo64_version` stays one line, for
+  miyoo64's own updater). Digests known: they decide. Not known: the version, then `same`. Without the
+  list (GitHub's API) there is no `same`, so an old install can get an update that changes nothing.
+- Emulator: `same_file`, `same_file_digest`, `new_file_same_release`, `notes_one_game`.
 
 ## New miyoo64 games come as a pull request (2026-12-27, workflows only)
 

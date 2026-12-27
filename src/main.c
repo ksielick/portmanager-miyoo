@@ -558,7 +558,7 @@ static int do_check(const Port *only)
 				snprintf(sz_line, sizeof sz_line, "\nDownload size: %ld KB", (only->asset_size + 1023) / 1024);
 		}
 		if (only->update) {
-			snprintf(s, sizeof s, "%s: %s -> %s%s", only->name, only->version, only->latest, sz_line);
+			snprintf(s, sizeof s, "%s: %s%s", only->name, pm_step(only, only->latest), sz_line);
 			hints = "Up/Down  A: update  B: back";
 			keys = key_a;
 		}
@@ -569,6 +569,9 @@ static int do_check(const Port *only)
 			hints = "Up/Down  A: install  B: back";
 			keys = key_a;
 		}
+		else if (only->installed && strcmp(only->version + (*only->version == 'v'), only->latest + (*only->latest == 'v')))
+			snprintf(s, sizeof s, "%s is up to date (%s). The latest release, %s, has the same file for this game.",
+				only->name, only->version, only->latest);
 		else if (only->installed)
 			snprintf(s, sizeof s, "%s is up to date (%s).", only->name, only->latest);
 		else {
@@ -578,6 +581,7 @@ static int do_check(const Port *only)
 		}
 		lines_add(&progress, "");
 		lines_add(&progress, s);
+		say_log("%.*s", (int)strcspn(s, "\n"), s);
 		const char *notes = pm_release_notes(only);
 		if (notes) {
 			while (*notes == ' ' || *notes == '\t' || *notes == '\r' || *notes == '\n')
@@ -599,17 +603,18 @@ static int do_check(const Port *only)
 			for (int i = 0; i < nports; i++)
 				if (ports[i].update) {
 					if (ports[i].asset_size >= 1024 * 1024)
-						snprintf(s, sizeof s, "  %s: %s -> %s (%.1f MB)",
-							ports[i].name, ports[i].version, ports[i].latest,
+						snprintf(s, sizeof s, "  %s: %s (%.1f MB)",
+							ports[i].name, pm_step(&ports[i], ports[i].latest),
 							(double)ports[i].asset_size / (1024.0 * 1024.0));
 					else if (ports[i].asset_size > 0)
-						snprintf(s, sizeof s, "  %s: %s -> %s (%ld KB)",
-							ports[i].name, ports[i].version, ports[i].latest,
+						snprintf(s, sizeof s, "  %s: %s (%ld KB)",
+							ports[i].name, pm_step(&ports[i], ports[i].latest),
 							(ports[i].asset_size + 1023) / 1024);
 					else
-						snprintf(s, sizeof s, "  %s: %s -> %s",
-							ports[i].name, ports[i].version, ports[i].latest);
+						snprintf(s, sizeof s, "  %s: %s",
+							ports[i].name, pm_step(&ports[i], ports[i].latest));
 					lines_add(&progress, s);
+					say_log("%s", s);
 				}
 		} else {
 			lines_add(&progress, "All installed ports are up to date.");
@@ -742,6 +747,8 @@ static void do_update(Port *only)
 	else if (only && !*only->version)
 		snprintf(q, sizeof q, "Install %s %s over the installed copy (version unknown)?\n\n"
 			"Files it replaces and its saves are backed up first.", only->name, only->latest);
+	else if (only && strstr(pm_step(only, only->latest), "new file"))
+		snprintf(q, sizeof q, "Update %s?\n\nIts author put a new file in release %s. Its saves are backed up first.", only->name, only->latest);
 	else if (only)
 		snprintf(q, sizeof q, "Update %s from %s to %s?\n\nIts saves are backed up first.", only->name, only->version, only->latest);
 	else
@@ -1321,7 +1328,7 @@ static const char *status(const Port *p, int all, uint32_t *c)
 	if (p->update) {
 		*c = C_ACCENT;
 		snprintf(s, sizeof s, "%s>%s", p->version, p->latest);
-		if (strlen(s) > 16)
+		if (strlen(s) > 16 || !strcmp(p->version, p->latest))
 			snprintf(s, sizeof s, "update");
 	}
 	else if (*p->missing) {

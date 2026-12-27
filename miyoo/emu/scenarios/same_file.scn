@@ -1,0 +1,14 @@
+# The latest release has the same file for this game as the installed one: no update (version known, digest not)
+file emu_releases.json '{"updated":{now},"repos":{"ksielick/portmanager-miyoo":{"tag_name":"v1.0.0","assets":[]},"mr-finster/miyoo64":{"tag_name":"9.9.9","assets":[{"name":"DiddyKongRacing-miyoo.zip","size":1000,"digest":"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","same":["1.1.3","1.1.2"],"notes":[["9.9.9","- Diddy Kong Racing 1.1.10: SELECT switches the map."],["9.9.8","- Every game: new icons."],["1.1.2","- Diddy Kong Racing 1.1.2: an old change."]],"browser_download_url":"https://github.com/mr-finster/miyoo64/releases/download/9.9.9/DiddyKongRacing-miyoo.zip"}]},"cacuracaptors/skifree-miyoomini":{"tag_name":"v1.0.1","assets":[{"name":"SkiFree-Miyoo-v1.0.1.zip","size":1000,"digest":null,"browser_download_url":"https://github.com/cacuracaptors/skifree-miyoomini/releases/download/v1.0.1/SkiFree-Miyoo-v1.0.1.zip"}]},"cacuracaptors/OpenLara-miyoomini":{"tag_name":"v1.0.6","assets":[{"name":"OpenLara-Miyoo-v1.0.6.zip","size":1000,"digest":null,"browser_download_url":"https://github.com/cacuracaptors/OpenLara-miyoomini/releases/download/v1.0.6/OpenLara-Miyoo-v1.0.6.zip"}]},"cacuracaptors/fallout1-ce-miyoomini":{"tag_name":"v1.0.0","assets":[{"name":"Fallout1-Miyoo-v1.0.0.zip","size":1000,"digest":null,"browser_download_url":"https://github.com/cacuracaptors/fallout1-ce-miyoomini/releases/download/v1.0.0/Fallout1-Miyoo-v1.0.0.zip"}]}}}'
+press 1 A        # details: Diddy Kong Racing
+press 2 A        # check
+press 3 B        # result
+press 4 B        # details
+press 5 B        # exit
+shots every:1
+min_frames 4
+env EMU_NO_QUOTA=1
+assert_log "Diddy Kong Racing is up to date (1.1.2). The latest release, 9.9.9, has the same file"
+assert_log "notes of 9.9.9"
+assert_log_not "1.1.2 -> 9.9.9"
+assert_log_not "notes of 9.9.8"

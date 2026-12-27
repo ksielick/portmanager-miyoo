@@ -544,7 +544,7 @@ static int has_program(const Port *p)
 static void read_version(Port *p)
 {
 	char f[700];
-	p->version[0] = 0;
+	p->version[0] = p->digest[0] = 0;
 	const char *names[] = {".pm_version", ".miyoo64_version"};
 	for (int i = 0; i < 2 && !p->version[0]; i++) {
 		snprintf(f, sizeof f, "%s/%s", gdir(p), names[i]);
@@ -552,6 +552,11 @@ static void read_version(Port *p)
 		if (v) {
 			snprintf(p->version, sizeof p->version, "%s", v);
 			p->version[strcspn(p->version, "\r\n")] = 0;
+			const char *l2 = strchr(v, '\n');
+			if (!i && l2 && !strncmp(l2 + 1, "sha256:", 7)) {
+				snprintf(p->digest, sizeof p->digest, "%s", l2 + 1);
+				p->digest[strcspn(p->digest, "\r\n")] = 0;
+			}
 			free(v);
 		}
 	}
@@ -607,6 +612,36 @@ static int same_version(const char *a, const char *b)
 	return !strcmp(a, b);
 }
 
+static const cJSON *checked_asset(const Port *p);
+
+/* the latest release has another file than the installed one. miyoo64 releases all its games
+ * together, changed or not, and sometimes replaces a file in a release: the files' digests
+ * tell. For an install from before they were kept, the release list has the earlier releases
+ * with the same file ("same") */
+static int has_update(const Port *p)
+{
+	const cJSON *a = checked_asset(p), *t;
+	const cJSON *digest = cJSON_GetObjectItemCaseSensitive(a, "digest");
+	if (*p->digest && cJSON_IsString(digest) && !strncmp(digest->valuestring, "sha256:", 7))
+		return strcasecmp(p->digest, digest->valuestring) != 0;
+	if (same_version(p->version, p->latest))
+		return 0;
+	cJSON_ArrayForEach(t, cJSON_GetObjectItemCaseSensitive(a, "same"))
+		if (cJSON_IsString(t) && same_version(p->version, t->valuestring))
+			return 0;
+	return 1;
+}
+
+const char *pm_step(const Port *p, const char *to)
+{
+	static char s[160];
+	if (same_version(p->version, to))
+		snprintf(s, sizeof s, "%s, new file", to);
+	else
+		snprintf(s, sizeof s, "%s -> %s", *p->version ? p->version : "?", to);
+	return s;
+}
+
 void pm_scan(void)
 {
 	int ninst = 0;
@@ -621,7 +656,7 @@ void pm_scan(void)
 		}
 		else
 			p->missing[0] = 0;
-		p->update = p->installed && p->checked && p->asset_name[0] && *p->version && !same_version(p->version, p->latest);
+		p->update = p->installed && p->checked && p->asset_name[0] && *p->version && has_update(p);
 	}
 	say("--- scan: %d/%d ports installed", ninst, nports);
 }
@@ -1279,6 +1314,45 @@ int pm_check(const Port *only)
 	return 0;
 }
 
+/* the port's file in its repo's latest release, NULL before a check */
+static const cJSON *checked_asset(const Port *p)
+{
+	Release *r = release_of(p->repo);
+	return r && r->json ? find_asset(p, r->json) : NULL;
+}
+
+static int version_cmp(const char *a, const char *b);
+
+/* from the release list: [[tag, text], ...], newest first, only the releases that changed the
+ * port. For an update those after the installed version, else (or when there are none) the newest */
+static const char *port_notes(const Port *p, const cJSON *notes)
+{
+	static char *out;
+	int n = 0, len = 0;
+	const cJSON *e;
+	cJSON_ArrayForEach(e, notes) {
+		const cJSON *tag = cJSON_GetArrayItem(e, 0), *text = cJSON_GetArrayItem(e, 1);
+		if (!cJSON_IsString(tag) || !cJSON_IsString(text))
+			return NULL;
+		const char *have = p->version, *t = tag->valuestring;
+		have += *have == 'v' || *have == 'V';
+		t += *t == 'v' || *t == 'V';
+		if (n && (!p->update || version_cmp(t, have) <= 0))
+			break;
+		int need = (int)(strlen(tag->valuestring) + strlen(text->valuestring)) + 16;
+		char *o = realloc(n ? out : NULL, len + need);
+		if (!o)
+			return n ? out : NULL;
+		if (!n)
+			free(out);
+		out = o;
+		len += sprintf(out + len, "%sNew in %s:\n%s", n ? "\n\n" : "", tag->valuestring, text->valuestring);
+		say_log("%s: notes of %s", p->name, tag->valuestring);
+		n++;
+	}
+	return n ? out : NULL;
+}
+
 const char *pm_release_notes(const Port *p)
 {
 	if (!p || !p->repo)
@@ -1286,6 +1360,9 @@ const char *pm_release_notes(const Port *p)
 	Release *r = release_of(p->repo);
 	if (!r || !r->json)
 		return NULL;
+	const char *own = port_notes(p, cJSON_GetObjectItemCaseSensitive(checked_asset(p), "notes"));
+	if (own)
+		return own;
 	const cJSON *b = cJSON_GetObjectItemCaseSensitive(r->json, "body");
 	return (cJSON_IsString(b) && *b->valuestring) ? b->valuestring : NULL;
 }
@@ -2020,12 +2097,15 @@ static int apply_release(Port *p, const char *tag, const char *aname, const char
 	free(newman);
 	char vf[700];
 	snprintf(vf, sizeof vf, "%s/.pm_version", g);
-	char v[80];
-	int vl = snprintf(v, sizeof v, "%s\n", tag);
+	char v[160];
+	int vl = snprintf(v, sizeof v, "%.63s\n", tag), tl = vl;
+	/* which file it was, on a second line (versions before 1.2.16 read the first one only) */
+	if (digest_str && !strncmp(digest_str, "sha256:", 7) && strlen(digest_str) == 71)
+		vl += snprintf(v + vl, sizeof v - vl, "%s\n", digest_str);
 	write_file(vf, v, vl);
 	snprintf(vf, sizeof vf, "%s/.miyoo64_version", g);
 	if (file_exists(vf))
-		write_file(vf, v, vl);
+		write_file(vf, v, tl);
 	if (shortcuts_changed) {
 		/* Onion's cached Ports list, rebuilt when the list opens */
 		DIR *d = opendir(SC);
@@ -2042,7 +2122,7 @@ static int apply_release(Port *p, const char *tag, const char *aname, const char
 	if (fresh)
 		say("%s: installed %s, %d file(s)", p->name, tag, n);
 	else
-		say("%s: %s -> %s, %d file(s) replaced", p->name, *p->version ? p->version : "?", tag, n);
+		say("%s: %s, %d file(s) replaced", p->name, pm_step(p, tag), n);
 	pm_scan();
 	return 0;
 }
@@ -2152,7 +2232,7 @@ static void tar_version(const char *tar, char *out, int size)
 	if (!f)
 		return;
 	unsigned char h[512];
-	char name[300], longname[300] = "", data[64];
+	char name[300], longname[300] = "", data[256];
 	int got = 0;
 	while (got < 2 && fread(h, 1, 512, f) == 512 && h[0]) {
 		char num[13];
@@ -2949,7 +3029,7 @@ void pm_info(const Port *p, char *buf, int size)
 	else if (!*p->version)
 		append_info(buf, size, &n, CLR_WARN "Installed, version unknown.\n");
 	else if (p->update)
-		append_info(buf, size, &n, CLR_WARN "Update: %s -> %s\n", p->version, p->latest);
+		append_info(buf, size, &n, CLR_WARN "Update: %s\n", pm_step(p, p->latest));
 	else if (p->checked)
 		append_info(buf, size, &n, CLR_GOOD "Installed: %s (up to date)\n", p->version);
 	else
@@ -3123,6 +3203,8 @@ void pm_details(const Port *p, char *buf, int size)
 				append_info(buf, size, &n, CLR_DIM "Latest:    " CLR_WARN "%s (yours unknown)\n", p->latest);
 			else if (p->update)
 				append_info(buf, size, &n, CLR_DIM "Latest:    " CLR_WARN "%s (update available)\n", p->latest);
+			else if (!same_version(p->version, p->latest))
+				append_info(buf, size, &n, CLR_DIM "Latest:    " CLR_GOOD "%s (the same file as yours)\n", p->latest);
 			else
 				append_info(buf, size, &n, CLR_DIM "Latest:    " CLR_GOOD "%s (up to date)\n", p->latest);
 		} else {

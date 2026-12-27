@@ -4,6 +4,17 @@ All notable changes to Port Manager are documented here. Releases are published 
 
 ---
 
+## [v1.2.16] - 2026-12-27
+
+### Changed
+- **Updates only for games whose file changed**: miyoo64 releases all its games under one version number, so one changed game used to offer updates for all of them. Port Manager now keeps the SHA-256 of the file each port was installed from (second line of `.pm_version`) and compares it with the latest release's. For ports installed earlier, the release list says which older releases had the same file.
+- **Release notes for one game**: checking a miyoo64 game shows what its author's changelog says about that game since the installed version, instead of the notes of the whole release.
+
+### Fixed
+- A file its author replaced without a new version number was never offered as an update (for ports installed with this version or later).
+
+---
+
 ## [v1.2.15] - 2026-12-27
 
 ### Fixed

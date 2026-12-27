@@ -71,6 +71,9 @@ updates.
   doesn't use up GitHub's limit of 60 API requests an hour. The games still come from their
   authors' releases: a file from anywhere else in the list is refused. Without the list, Port
   Manager asks GitHub about each port.
+- **Only real updates:** a port is offered as an update when its file differs from the installed
+  one, not just because its author gave a whole collection a new version number. The notes shown
+  are about that game.
 - **Keys for private repositories:** to install ports from a private GitHub repository, put
   a GitHub token in `App/PortManager/tokens.txt`, one per line: `owner/repo=<token>` for one
   repository, or `owner/*=<token>` for all of an owner's repositories:

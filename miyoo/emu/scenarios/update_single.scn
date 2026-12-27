@@ -12,6 +12,7 @@ shots every:1
 min_frames 8
 nonblank 1 2
 assert_exists Roms/PORTS/Games/DiddyKongRacing/.pm_version
+assert_contains Roms/PORTS/Games/DiddyKongRacing/.pm_version "sha256:"   # which file it was, for the next check
 assert_contains Roms/PORTS/Games/DiddyKongRacing/launch.sh miyoo_pack
 assert_exists Roms/PORTS/Games/DiddyKongRacing/rom.z64
 assert_exists Roms/PORTS/Games/DiddyKongRacing/data/save.bin

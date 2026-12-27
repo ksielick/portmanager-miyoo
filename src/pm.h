@@ -18,12 +18,13 @@ typedef struct {
 	/* on the card (pm_scan) */
 	int installed;
 	char version[64];
+	char digest[80]; /* the release file it was installed from, "sha256:...", "" if unknown */
 	char missing[512]; /* game files the player still has to add, "" when all there */
 
 	/* from the last pm_check */
 	int checked;      /* the latest release is known */
 	char latest[64];
-	int update;       /* installed, version known and older than latest */
+	int update;       /* installed, version known, and the latest release has another file */
 	long asset_size;  /* size in bytes of the asset, 0 if unknown */
 	char asset_name[128]; /* filename of the asset in release */
 } Port;
@@ -49,7 +50,10 @@ int pm_update(Port *p);
 int pm_uninstall(Port *p, int keep_data);
 extern int pm_folder_kept; /* after pm_uninstall: the game folder is still there (data kept) */
 
-/* release notes / changelog (from GitHub release body) for a checked port */
+/* "1.6.0 -> 1.7.0", or "1.7.0, new file" when the author replaced the file in that release */
+const char *pm_step(const Port *p, const char *to);
+/* what changed in a checked port since the installed version (the release list has it for
+ * repositories with several games), else the release's own notes */
 const char *pm_release_notes(const Port *p);
 
 /* a port's details and how to add its game files */
@@ -110,7 +114,7 @@ void pm_free_remote_releases(RemoteRelease *items, int n);
 int pm_install_release(Port *p, const RemoteRelease *rel);
 
 /* self-update (Port Manager updating itself) */
-#define PM_VERSION "1.2.15"
+#define PM_VERSION "1.2.16"
 #define PM_REPO "ksielick/portmanager-miyoo"
 
 extern int pm_self_update_available;
