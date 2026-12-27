@@ -10,8 +10,7 @@ The agent that ends a session rewrites this section (rules: the `handheld-ports`
 - Updated: 2026-12-27, claude (catalog: nine miyoo64 1.7.0 games, Spelunky Classic,
   Mr. Rescue, Risk of Rain, Zuma's release, PvZ's zip name)
 - Branch: `main`
-- In progress: v1.2.14, a catalog-only release (as v1.2.10): version, `CHANGELOG.md` and
-  `docs/releases/v1.2.14.md` are ready. Pushing the tag `v1.2.14` publishes it, on the owner's word
+- In progress: nothing. v1.2.14 (catalog-only, as v1.2.10) was released on 2026-12-27
 - Uncommitted files left in the working tree: none
 - Review wanted: nothing
 - Next step: try the new games on the console (not done yet). The right ROMs of all nine
@@ -45,6 +44,8 @@ The agent that ends a session rewrites this section (rules: the `handheld-ports`
   - Work on a copy with LF line endings, on WSL's own disk.
   - `test_sd`'s `7z` calls itself forever when there is no `/usr/bin/7z`.
   - Without a token, GitHub's 60 requests an hour run out halfway through the full set.
+    The console shares the home's public address, so this also blocks its own update check for up
+    to an hour (happened 2026-12-27): run the set from saved API answers.
 - Not run on the console yet.
 
 ### New ports by the catalog's authors (GitHub search, 2026-12-27)
