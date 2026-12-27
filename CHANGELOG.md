@@ -4,6 +4,17 @@ All notable changes to Port Manager are documented here. Releases are published 
 
 ---
 
+## [v1.2.15] - 2026-12-27
+
+### Fixed
+- **"GitHub's limit of 60 checks an hour is used up"**: a check for updates asked GitHub's API about every installed port's repository, so three or four checks used up what GitHub allows one home address in an hour. The latest releases now come in one file, which a workflow in this repository refreshes about every half hour (`releases-index` branch, `tools/releases_index.py`). GitHub's API is asked only about ports that aren't in the file, or when the file is missing or over a day old.
+- With GitHub's limit used up, the ports in the file are still checked.
+
+### Changed
+- When a release in the file can't be downloaded (its author has replaced it since), Port Manager asks GitHub for the current one and tries again.
+
+---
+
 ## [v1.2.14] - 2026-12-27
 
 Catalog only, no program change.

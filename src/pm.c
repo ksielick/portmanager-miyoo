@@ -26,6 +26,9 @@
 
 #define CAT_URL "https://raw.githubusercontent.com/ksielick/portmanager-miyoo/main/catalog.json"
 #define API "https://api.github.com/repos/"
+/* every catalog repo's latest release in one file (tools/releases_index.py, twice an hour) */
+#define INDEX_URL "https://raw.githubusercontent.com/ksielick/portmanager-miyoo/releases-index/releases.json"
+#define INDEX_MAX_AGE (24 * 3600L)
 
 Port *ports;
 int nports;
@@ -737,8 +740,8 @@ void pm_unlock(void)
 
 /* --- the network --- */
 
-/* why GitHub can't be used for `needed` requests now, or 0 */
-static int net_check(int needed)
+/* pm_error and -1 without Wi-Fi or internet, else 0 */
+static int net_up(void)
 {
 	int s = socket(AF_INET, SOCK_DGRAM, 0);
 	struct ifreq ifr = {0};
@@ -765,6 +768,12 @@ static int net_check(int needed)
 		snprintf(pm_error, sizeof pm_error, "Wi-Fi is connected, but there's no internet (github.com can't be found).");
 		return -1;
 	}
+	return 0;
+}
+
+/* why GitHub can't be used for `needed` API requests without a token now, or 0 */
+static int quota_check(int needed)
+{
 	char rl[400];
 	snprintf(rl, sizeof rl, "%s/rate_limit.json", WORK);
 	if (fetch("https://api.github.com/rate_limit", rl, 0)) {
@@ -793,6 +802,7 @@ static int net_check(int needed)
 typedef struct {
 	char repo[128];
 	cJSON *json;
+	int from_index; /* from releases.json, so up to half an hour old */
 	char why[200]; /* json NULL: what GitHub said, in player terms ("" = no answer) */
 } Release;
 
@@ -852,8 +862,26 @@ static void set_stage(const char *label)
 		on_stage(label);
 }
 
-/* fetches the repos' latest releases, all at once (one wget each), then retries the failed;
- * with `names` (a port of each repo), shows which one it is waiting for */
+/* keeps `json` (or, when NULL, why there is none) as the repo's latest release */
+static void set_release(const char *repo, cJSON *json, int from_index, const char *why)
+{
+	Release *r = release_of(repo);
+	if (!r) {
+		if (nrels == 64) {
+			cJSON_Delete(json);
+			return;
+		}
+		r = &rels[nrels++];
+		snprintf(r->repo, sizeof r->repo, "%s", repo);
+	}
+	cJSON_Delete(r->json);
+	r->json = json;
+	r->from_index = from_index;
+	snprintf(r->why, sizeof r->why, "%s", why);
+}
+
+/* fetches the repos' latest releases from GitHub's API, all at once (one curl for each token),
+ * then retries the failed; with `names` (a port of each repo), shows which one it is waiting for */
 static void fetch_releases(char **repos, const char **names, int n)
 {
 	if (n > 64)
@@ -978,21 +1006,111 @@ static void fetch_releases(char **repos, const char **names, int n)
 				cJSON_Delete(arr);
 			}
 		}
-		Release *r = release_of(repos[i]);
-		if (!r && nrels < 64) {
-			r = &rels[nrels++];
-			snprintf(r->repo, sizeof r->repo, "%s", repos[i]);
-		}
-		if (r) {
-			cJSON_Delete(r->json);
-			r->json = j;
-			r->why[0] = 0;
-			if (!j)
-				release_why(f[i], repos[i], tok[i], r->why, sizeof r->why);
-		}
-		else
-			cJSON_Delete(j);
+		char why[200] = "";
+		if (!j)
+			release_why(f[i], repos[i], tok[i], why, sizeof why);
+		set_release(repos[i], j, 0, why);
 	}
+}
+
+/* releases.json: {"updated": <Unix time>, "repos": {"<owner>/<repo>": <release, as the API's>}} */
+static cJSON *rel_index;
+static long index_age; /* seconds */
+
+static void index_load(void)
+{
+	/* one download serves Port Manager's own check and the ports' */
+	static time_t next_try;
+	struct timespec now;
+	clock_gettime(CLOCK_MONOTONIC, &now);
+	if (next_try && now.tv_sec < next_try)
+		return;
+	cJSON_Delete(rel_index);
+	char f[400];
+	snprintf(f, sizeof f, "%s/releases.json", WORK);
+	del_file(f);
+	rel_index = fetch(INDEX_URL, f, 0) ? NULL : read_json(f);
+	del_file(f);
+	const cJSON *upd = cJSON_GetObjectItemCaseSensitive(rel_index, "updated");
+	if (!cJSON_IsNumber(upd) || !cJSON_IsObject(cJSON_GetObjectItemCaseSensitive(rel_index, "repos"))) {
+		cJSON_Delete(rel_index);
+		rel_index = NULL;
+		say_log("release list: can't download it, asking GitHub about each port");
+	} else {
+		index_age = (long)(time(NULL) - (time_t)upd->valuedouble);
+		say_log("release list: %ld min old", index_age / 60);
+	}
+	clock_gettime(CLOCK_MONOTONIC, &now);
+	next_try = now.tv_sec + 60;
+}
+
+/* a copy of the repo's release from the list; NULL when it isn't there, or when a file isn't
+ * from that repo's own releases */
+static cJSON *index_release(const char *repo)
+{
+	const cJSON *rel = cJSON_GetObjectItem(cJSON_GetObjectItemCaseSensitive(rel_index, "repos"), repo), *a;
+	const cJSON *assets = cJSON_GetObjectItemCaseSensitive(rel, "assets");
+	if (!cJSON_IsString(cJSON_GetObjectItemCaseSensitive(rel, "tag_name")) || !cJSON_IsArray(assets))
+		return NULL;
+	char web[300], api[300];
+	snprintf(web, sizeof web, "https://github.com/%s/releases/download/", repo);
+	snprintf(api, sizeof api, API "%s/releases/assets/", repo);
+	cJSON_ArrayForEach(a, assets) {
+		const cJSON *u = cJSON_GetObjectItemCaseSensitive(a, "browser_download_url");
+		const cJSON *au = cJSON_GetObjectItemCaseSensitive(a, "url");
+		if (!cJSON_IsString(u) || strncasecmp(u->valuestring, web, strlen(web)) ||
+			(cJSON_IsString(au) && strncasecmp(au->valuestring, api, strlen(api)))) {
+			say_log("release list: %s has a file from elsewhere, not used", repo);
+			return NULL;
+		}
+	}
+	return cJSON_Duplicate(rel, 1);
+}
+
+/* the repos' latest releases: from the list, and from GitHub's API (60 requests an hour without
+ * a token) only what the list doesn't have. A list that isn't updated any more is used only
+ * when the API can't answer. -1 with pm_error when there is nothing to go by */
+static int get_releases(char **repos, const char **names, int n)
+{
+	char *ask[64];
+	const char *ask_names[64];
+	int nask = 0, no_token = 0, got = 0;
+	if (net_up())
+		return -1;
+	index_load();
+	int fresh = rel_index && index_age < INDEX_MAX_AGE;
+	for (int i = 0; i < n && i < 64; i++) {
+		cJSON *j = fresh ? index_release(repos[i]) : NULL;
+		if (j) {
+			set_release(repos[i], j, 1, "");
+			got++;
+			continue;
+		}
+		ask_names[nask] = names ? names[i] : NULL;
+		ask[nask++] = repos[i];
+		no_token += !token_for_repo(repos[i]);
+	}
+	if (no_token && quota_check(no_token)) {
+		int left = 0;
+		for (int i = 0; i < nask; i++) {
+			if (token_for_repo(ask[i])) {
+				ask_names[left] = ask_names[i];
+				ask[left++] = ask[i];
+				continue;
+			}
+			cJSON *j = fresh ? NULL : index_release(ask[i]);
+			set_release(ask[i], j, 1, j ? "" : pm_error);
+			got += j != NULL;
+		}
+		nask = left;
+		if (!got && !nask)
+			return -1;
+		pm_error[0] = 0;
+	}
+	say_log("releases: %d from the list, %d from GitHub's API", got, nask);
+	if (nask)
+		fetch_releases(ask, names ? ask_names : NULL, nask);
+	return 0;
 }
 
 /* entries in `newf` that `oldf` doesn't have, that differ, and that are gone (by id) */
@@ -1112,11 +1230,10 @@ int pm_check(const Port *only)
 			}
 		}
 	}
-	if (net_check(n)) {
+	if (get_releases(repos, names, n)) {
 		say("NONET %s", pm_error);
 		return -1;
 	}
-	fetch_releases(repos, names, n);
 	if (on_check_progress)
 		on_check_progress(n, n);
 
@@ -1561,6 +1678,8 @@ static void prune_cb(const char *rel, void *ctx)
 	del_file(src);
 }
 
+static int bad_download; /* apply_release stopped at the download: nothing was changed */
+
 static int apply_release(Port *p, const char *tag, const char *aname, const char *url_str,
 	const char *api_url_str, const char *digest_str, long total_bytes)
 {
@@ -1604,6 +1723,7 @@ static int apply_release(Port *p, const char *tag, const char *aname, const char
 		if (url_str && *url_str && fetch(url_str, zip, total_bytes) == 0)
 			dl_ok = 1;
 	}
+	bad_download = 1;
 	if (!dl_ok)
 		return fail_download(p->name);
 	if (digest_str && !strncmp(digest_str, "sha256:", 7)) {
@@ -1617,6 +1737,7 @@ static int apply_release(Port *p, const char *tag, const char *aname, const char
 		del_file(zip);
 		return fail("%s: the download's size is wrong", p->name);
 	}
+	bad_download = 0;
 	remove_tree(stage);
 	set_stage("2/3 Unpacking");
 	say_log("%s: unpacking...", p->name);
@@ -1926,7 +2047,46 @@ static int apply_release(Port *p, const char *tag, const char *aname, const char
 	return 0;
 }
 
+/* the list can be older than the release: its author may have replaced or removed the file
+ * since. Asks GitHub itself; 1 when the answer differs, so it's worth another try */
+static int release_changed(const Port *p)
+{
+	Release *r = release_of(p->repo);
+	if (!r || !r->json || !r->from_index)
+		return 0;
+	char why[sizeof pm_error];
+	snprintf(why, sizeof why, "%s", pm_error);
+	cJSON *old = cJSON_Duplicate(find_asset(p, r->json), 1);
+	char *repo[] = {(char *)p->repo};
+	int changed = 0;
+	if (token_for_repo(p->repo) || !quota_check(1)) {
+		fetch_releases(repo, NULL, 1);
+		const cJSON *a = find_asset(p, r->json);
+		static const char *key[] = {"browser_download_url", "digest", "size"};
+		for (int i = 0; a && i < 3; i++) {
+			const cJSON *x = cJSON_GetObjectItemCaseSensitive(old, key[i]), *y = cJSON_GetObjectItemCaseSensitive(a, key[i]);
+			changed |= !cJSON_Compare(x, y, 1) && !(cJSON_IsNull(x) && !y) && !(cJSON_IsNull(y) && !x);
+		}
+	}
+	cJSON_Delete(old);
+	snprintf(pm_error, sizeof pm_error, "%s", why);
+	return changed;
+}
+
+static int update_once(Port *p);
+
 int pm_update(Port *p)
+{
+	bad_download = 0;
+	int r = update_once(p);
+	if (r && bad_download && release_changed(p)) {
+		say_log("%s: the release has changed, trying again", p->name);
+		r = update_once(p);
+	}
+	return r;
+}
+
+static int update_once(Port *p)
 {
 	pm_error[0] = 0;
 	if (!*p->asset)
@@ -1934,9 +2094,8 @@ int pm_update(Port *p)
 	Release *r = release_of(p->repo);
 	if (!r || !r->json) {
 		char *repo[] = {p->repo};
-		if (net_check(1))
+		if (get_releases(repo, NULL, 1))
 			return -1;
-		fetch_releases(repo, NULL, 1);
 		r = release_of(p->repo);
 		if (r && !r->json && *r->why) {
 			snprintf(pm_error, sizeof pm_error, "%s: %s", p->name, r->why);
@@ -2483,7 +2642,7 @@ int pm_list_remote_releases(const Port *p, RemoteRelease **items, int *n)
 	if (!*p->asset || !*p->repo)
 		return fail("%s: no repo/releases configured", p->name);
 
-	if (net_check(1))
+	if (net_up() || (!token_for_repo(p->repo) && quota_check(1)))
 		return -1;
 
 	char url[400], f[500];
@@ -3029,12 +3188,11 @@ int pm_check_self(void)
 	pm_self_asset_url[0] = 0;
 	pm_self_asset_name[0] = 0;
 	pm_self_asset_size = 0;
-	if (net_check(1)) {
+	char *repos[] = {PM_REPO};
+	if (get_releases(repos, NULL, 1)) {
 		say("NONET %s", pm_error);
 		return -1;
 	}
-	char *repos[] = {PM_REPO};
-	fetch_releases(repos, NULL, 1);
 	Release *r = release_of(PM_REPO);
 	const cJSON *tag = (r && r->json) ? cJSON_GetObjectItemCaseSensitive(r->json, "tag_name") : NULL;
 	if (!cJSON_IsString(tag) || !*tag->valuestring)

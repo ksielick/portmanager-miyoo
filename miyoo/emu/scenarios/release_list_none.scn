@@ -1,0 +1,9 @@
+# No release list and no API requests left: the check says so
+env EMU_LIST=none EMU_NO_QUOTA=1
+press 1 Y        # check
+press 2 B        # result
+press 3 B        # exit
+shots every:1
+min_frames 3
+assert_log "release list: can't download it"
+assert_log "NONET GitHub's limit of 60 checks an hour is used up (0 left, 4 needed)"

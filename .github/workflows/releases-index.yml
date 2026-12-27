@@ -1,0 +1,61 @@
+name: Release list
+
+# Every port's latest release in one file, so that a check on the Miyoo doesn't use up GitHub's
+# 60 API requests an hour (tools/releases_index.py). The file is the only one on the
+# `releases-index` branch, replaced each time: no history, and nothing in main.
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  push:
+    branches: [main]
+    paths: ['catalog.json', 'tools/releases_index.py', '.github/workflows/releases-index.yml']
+  release:
+    types: [published, edited, deleted]
+  workflow_run: # a release made by release.yml's own token starts no `release` event
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write # the branch
+  actions: write # keeping the schedule on, last step
+
+concurrency:
+  group: releases-index
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Collect the releases
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          mkdir out
+          curl -fsSL -o previous.json "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/releases-index/releases.json" || true
+          python3 tools/releases_index.py catalog.json out/releases.json previous.json
+
+      - name: Publish it on the releases-index branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out
+          git init -q -b releases-index
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add releases.json
+          git commit -q -m "Release list $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git push -q --force "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" releases-index
+
+      # GitHub turns schedules off after 60 days without activity in the repository; turning
+      # the workflow on again starts the count anew
+      - name: Keep the schedule on
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/releases-index.yml/enable"

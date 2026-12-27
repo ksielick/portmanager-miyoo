@@ -7,14 +7,38 @@ Newest first within each section. Plan: `PLAN.md`; catalog format: `CATALOG.md`.
 The agent that ends a session rewrites this section (rules: the `handheld-ports` skill,
 "Working alongside the other agent").
 
-- Updated: 2026-12-27, claude (catalog: nine miyoo64 1.7.0 games, Spelunky Classic,
-  Mr. Rescue, Risk of Rain, Zuma's release, PvZ's zip name)
+- Updated: 2026-12-27, claude (v1.2.15: the release list; v1.2.14: twelve new games)
 - Branch: `main`
-- In progress: nothing. v1.2.14 (catalog-only, as v1.2.10) was released on 2026-12-27
+- In progress: nothing. v1.2.14 (catalog-only) and v1.2.15 (the release list) are released
 - Uncommitted files left in the working tree: none
 - Review wanted: nothing
-- Next step: try the new games on the console (not done yet). The right ROMs of all nine
-  miyoo64 games are in their folders on the card since 2026-12-27
+- Next step: try v1.2.15 and the new games on the console (not done yet). The right ROMs of all
+  nine miyoo64 games are in their folders on the card since 2026-12-27
+
+## The release list: one download instead of an API request per repo (2026-12-27, for v1.2.15)
+
+- Owner saw "GitHub's limit of 60 checks an hour is used up". GitHub counts requests without a token
+  by public address, so everything at home shares them; a check of his 31 ports takes 16. That time
+  emulator runs on the PC had used them up.
+- `.github/workflows/releases-index.yml` (cron at :07 and :37, on a change of `catalog.json`, after
+  our Release workflow) runs `tools/releases_index.py` with the workflow's token and force-pushes
+  `releases.json` as the only commit of the `releases-index` branch. 25 repos, 83 KB, 2 s.
+  - It is written each time, changed or not: `updated` tells Port Manager that the list is alive.
+  - A repo that can't be read keeps its old entry; over a third failing publishes nothing.
+  - GitHub turns schedules off after 60 days without activity in a repo; the last step enables the
+    workflow again each time, which starts that count anew.
+- Port Manager (`get_releases()` in `src/pm.c`): list first; the API for repos that aren't in it
+  (private ones from `catalog.local.json`), or for all when the list is missing or over 24 h old.
+  With no API requests left an old list is used anyway. One download serves a whole check (kept 60 s).
+  - Only files under `https://github.com/<repo>/releases/download/` are taken from the list.
+  - A download that fails or has the wrong checksum: the API is asked once, and if its file differs,
+    the install starts again (`release_changed()`), for authors who replace a release's file.
+  - Requests with a token no longer count against the 60 (they have their own limit).
+  - "Older release" on a game's page still asks the API, one request.
+- Emulator: `release_list*.scn` (6). The `curl` stub serves the scenario's own list and can say that the
+  limit is used up; `{now}` in a `file` directive is the time. All 64 scenarios (50 in the repo) pass on
+  the PC, with the real list and without any.
+- v1.2.14 stayed published: its zip had a download we can't account for, so its number wasn't reused.
 
 ## miyoo64 1.7.0: nine new games; Zuma Deluxe and PvZ entries (2026-12-27, catalog only)
 

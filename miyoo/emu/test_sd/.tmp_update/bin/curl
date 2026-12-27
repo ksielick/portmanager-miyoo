@@ -1,6 +1,32 @@
 #!/bin/sh
 # EMU_OFFLINE=1 (scenario "offline"): no network, as with Wi-Fi off
 [ -n "$EMU_OFFLINE" ] && exit 6
+# release_list*.scn: the release list is the scenario's own file (EMU_LIST=none: there is none),
+# and with EMU_NO_QUOTA=1 the API answers as when its 60 requests an hour are used up
+out=; prev=; ours=
+for a in "$@"; do
+	[ "$prev" = -o ] && out=$a
+	case "$a" in
+	https://raw.githubusercontent.com/*/releases-index/releases.json)
+		[ "$EMU_LIST" = none ] && exit 22
+		if [ -f "$PM_SD/emu_releases.json" ]; then
+			cp "$PM_SD/emu_releases.json" "$out"
+			ours=1
+		fi ;;
+	https://api.github.com/rate_limit)
+		if [ -n "$EMU_NO_QUOTA" ]; then
+			echo '{"resources":{"core":{"limit":60,"remaining":0,"reset":0,"used":60}}}' > "$out"
+			ours=1
+		fi ;;
+	https://api.github.com/*)
+		if [ -n "$EMU_NO_QUOTA" ]; then
+			echo '{"message":"API rate limit exceeded"}' > "$out"
+			ours=1
+		fi ;;
+	esac
+	prev=$a
+done
+[ -n "$ours" ] && exit 0
 # GitHub API calls carry the CI token (60 requests an hour without it)
 if [ -n "$GITHUB_TOKEN" ] && echo "$*" | grep -q "api.github.com" && ! echo "$*" | grep -q "Authorization:"; then
 	exec /usr/bin/curl -H "Authorization: Bearer $GITHUB_TOKEN" "$@"

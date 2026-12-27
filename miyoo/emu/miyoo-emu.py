@@ -256,7 +256,8 @@ def run_scenario(sc, opts):
     def where(p):
         return os.path.join(app_dir, p[4:]) if p.startswith("app/") else os.path.join(sdcard, p)
 
-    # The scenario's own state: "{pid}" is a live process (this runner), e.g. for a lock
+    # The scenario's own state: "{pid}" is a live process (this runner), e.g. for a lock,
+    # "{now}" the time
     for p, text in sc.files:
         full = where(p)
         if text is None:
@@ -267,7 +268,7 @@ def run_scenario(sc, opts):
             continue
         os.makedirs(os.path.dirname(full), exist_ok=True)
         with open(full, "w") as f:
-            f.write(text.replace("{pid}", str(os.getpid())))
+            f.write(text.replace("{pid}", str(os.getpid())).replace("{now}", str(int(time.time()))))
         os.chmod(full, 0o777)
 
     # 3. Write scripted input

@@ -66,6 +66,11 @@ updates.
   certificate is checked against the certificate list shipped with the app. Each download is
   then checked against the SHA-256 checksum GitHub gives for it (or against its size where
   GitHub gives no checksum).
+- **One request for all versions:** a check for updates downloads one list of the ports' latest
+  releases, refreshed about every half hour on this repository's `releases-index` branch, so it
+  doesn't use up GitHub's limit of 60 API requests an hour. The games still come from their
+  authors' releases: a file from anywhere else in the list is refused. Without the list, Port
+  Manager asks GitHub about each port.
 - **Keys for private repositories:** to install ports from a private GitHub repository, put
   a GitHub token in `App/PortManager/tokens.txt`, one per line: `owner/repo=<token>` for one
   repository, or `owner/*=<token>` for all of an owner's repositories:

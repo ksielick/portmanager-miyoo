@@ -1,0 +1,9 @@
+# A file from another repository in the release list is never used: the API is asked about that port
+file emu_releases.json '{"updated":{now},"repos":{"ksielick/portmanager-miyoo":{"tag_name":"v1.0.0","assets":[]},"mr-finster/miyoo64":{"tag_name":"9.9.9","assets":[{"name":"DiddyKongRacing-miyoo.zip","size":1000,"digest":null,"browser_download_url":"https://github.com/someone/else/releases/download/9.9.9/DiddyKongRacing-miyoo.zip"}]},"cacuracaptors/skifree-miyoomini":{"tag_name":"v1.0.1","assets":[{"name":"SkiFree-Miyoo-v1.0.1.zip","size":1000,"digest":null,"browser_download_url":"https://github.com/cacuracaptors/skifree-miyoomini/releases/download/v1.0.1/SkiFree-Miyoo-v1.0.1.zip"}]},"cacuracaptors/OpenLara-miyoomini":{"tag_name":"v1.0.6","assets":[{"name":"OpenLara-Miyoo-v1.0.6.zip","size":1000,"digest":null,"browser_download_url":"https://github.com/cacuracaptors/OpenLara-miyoomini/releases/download/v1.0.6/OpenLara-Miyoo-v1.0.6.zip"}]},"cacuracaptors/fallout1-ce-miyoomini":{"tag_name":"v1.0.0","assets":[{"name":"Fallout1-Miyoo-v1.0.0.zip","size":1000,"digest":null,"browser_download_url":"https://github.com/cacuracaptors/fallout1-ce-miyoomini/releases/download/v1.0.0/Fallout1-Miyoo-v1.0.0.zip"}]}}}'
+press 1 Y        # check
+press 2 B        # result
+press 3 B        # exit
+shots every:1
+min_frames 3
+assert_log "release list: mr-finster/miyoo64 has a file from elsewhere, not used"
+assert_log "releases: 3 from the list, 1 from GitHub's API"
