@@ -7,20 +7,55 @@ Newest first within each section. Plan: `PLAN.md`; catalog format: `CATALOG.md`.
 The agent that ends a session rewrites this section (rules: the `handheld-ports` skill,
 "Working alongside the other agent").
 
-- Updated: 2026-11-28, claude (v1.2.13 released: shortcut data check)
-- Branch: `main` and the tag `v1.2.13` pushed together; the work branch
-  `shortcut-data-check` went in as one commit on main (its NOTES clashed with main's)
-- In progress: nothing; the card has the branch's build (same code, shows v1.2.12), so
-  Port Manager there offers v1.2.13 as an update
+- Updated: 2026-12-27, claude (catalog: nine miyoo64 1.7.0 games, Zuma's release, PvZ's zip name)
+- Branch: `miyoo64-1.7-games` (one commit on top of `main`), local only, not pushed: every
+  device reads `catalog.json` from `main`, so it goes there on the owner's word
+- In progress: nothing. No program change, so no new Port Manager version is needed
 - Uncommitted files left in the working tree: none
-- Review wanted: nothing. Sensible World of Soccer is `status: playable` (the owner played
-  it, 2026-11-28; first only VIEW MATCH: a friendly's team pressed A once is the computer's,
-  twice is the player's). Its `assets/` is on the card since 2026-11-28, made by OpenSWOS's `swosdata`
-  CLI (built in WSL from benbaker76/OpenSWOS, the clone removed afterwards) from the owner's Amiga 96/97 ADFs (season 96/97
-  recognised, Amiga parts only, no PC game, so no commentary); a 30 s run through Onion
-  showed the intro, the title and a loading screen
-- The 1994/95 WHDLoad `.lha` on the card (Roms/AMIGA) is refused by OpenSWOS (too old)
-- Next step: see the plan in the sections below
+- Review wanted: nothing
+- Next step: merge into `main` and push; try the new games on the console (not done yet);
+  the owner picks from the new ports found on the authors' GitHubs (section below)
+
+## miyoo64 1.7.0: nine new games; Zuma Deluxe and PvZ entries (2026-12-27, catalog only)
+
+- mr-finster/miyoo64 1.7.0 (2026-12-27) has 24 US games. New in the catalog: Doom 64, Kirby 64,
+  Mario Party 3, Mega Man 64, Pokemon Snap, Quest 64, Wave Race 64, Yoshi's Story, and Dr. Mario 64
+  (out since 1.6.0, 2026-12-04). Same zip layout, so `app-to-ports` and the same `skip`.
+  ROM hashes and sizes from each game's `miyoo/game.json` at the tag. `prerelease`: the author
+  calls all nine Beta.
+- `built` / `nobackup`: `data/<drm|k64|mp3|mm64|snap|q64|wr64|ys>.z64`, the copy a game makes when
+  the ROM isn't `rom.z64`. Doom 64 converts the ROM into `data/doom64.wad|wmd|wsd|wdd` and
+  `data/data.ok` instead.
+- Yoshi's Story: the zip is `YoshiStory-miyoo.zip`, the folder `YoshisStory`.
+- The six European (PAL) zips are still left out, as before.
+- Zuma Deluxe has releases now (v1.0.1, 2026-10-30): `asset` set. The zip's stray
+  `Imgs/cover.png` is skipped. The game packs the PC folders itself on first launch, so `get`
+  no longer needs the PC converter. Status stays `experimental`: not tried on the console.
+- Plants vs. Zombies: 1.2.0 (2026-11-23) renamed its zip to `PvZ_MiyooMiniPlus.zip` (no version),
+  so Port Manager found "no matching file" since then. The pattern takes both names and leaves
+  out 1.2.1's `PVZ.hotfix-binary.zip` (the full zip has the same binary, SHA-256 compared).
+- All 49 entries' patterns checked against the latest releases: one match each.
+- The A-Z list has 49 entries: nine scenarios that walk it got new steps (F-Zero X 8, Frozen Bubble
+  11, Hocoslamfy 15, Majora's Mask 17, Mario Kart 64 (mr-finster) 19, Panel Attack 26, Sensible
+  World of Soccer 36, Zuma Deluxe 48).
+- Emulator, on this PC in WSL1: all 44 scenarios pass, and so do 11 throwaway ones that install
+  each new game, Zuma and PvZ. **The emulator does run locally**: Windows' `EMU=1 src/build.sh`,
+  then `miyoo-emu.py run` in WSL with `--qemu` naming a wrapper for `qemu-arm -B 0x100000000`.
+  - Work on a copy with LF line endings, on WSL's own disk.
+  - `test_sd`'s `7z` calls itself forever when there is no `/usr/bin/7z`.
+  - Without a token, GitHub's 60 requests an hour run out halfway through the full set.
+- Not run on the console yet.
+
+### New ports by the catalog's authors (GitHub search, 2026-12-27; none added)
+
+- Fit the clean-ports rule: snyderman3000's Spelunky Classic (`spelunky-onionOS`, GPL-3.0) and
+  Mr. Rescue (`mrrescue-mm-`, MIT/zlib, LÖVE), both free and complete; Fnava1's Risk of Rain
+  (`risk-of-rain-miyoo`, MIT, the player's `data.win`), which runs on a rebuilt GameMaker runtime
+  (Butterscotch), so whether that is a compatibility layer is the owner's call.
+- Don't fit: Gravity Circuit (snyderman3000, no source in the repo), PeggleMini (Fnava1: no licence,
+  .NET runtime, assets from another repo's release), ZenoniaMini (Fnava1: no licence, wrapper around
+  the Android game), Space Shooter (snyderman3000: an `App/` test project).
+- Nothing new from cacuracaptors, sakya, mxmgorin, mehdisadeghi, gutospinelli.
 
 ## OpenSWOS v0.4.0 renamed its zip (2026-11-28, catalog)
 

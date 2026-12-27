@@ -3,17 +3,18 @@
 press 1 X        # all ports, A-Z
 press 2 DOWN / press 3 DOWN / press 4 DOWN / press 5 DOWN / press 6 DOWN / press 7 DOWN
 press 8 DOWN / press 9 DOWN / press 10 DOWN
-press 11 A       # details: Frozen Bubble
-press 12 A       # check
-press 13 A       # install
-press 14 A       # yes
-press 15 B       # result
-press 16 B       # details
-press 17 B       # all ports
-press 18 B       # exit
+press 11 DOWN / press 12 DOWN
+press 13 A       # details: Frozen Bubble
+press 14 A       # check
+press 15 A       # install
+press 16 A       # yes
+press 17 B       # result
+press 18 B       # details
+press 19 B       # all ports
+press 20 B       # exit
 timeout 900
 shots every:1
-min_frames 14
+min_frames 16
 assert_exists "Roms/PORTS/Games/Frozen Bubble/frozen-bubble-sdl2"
 assert_exists "Roms/PORTS/Games/Frozen Bubble/.pm_manifest"
 assert_exists "Roms/PORTS/Shortcuts/Puzzle games/Frozen Bubble.port"

@@ -268,6 +268,88 @@
       }
     },
     {
+      "id": "miyoo64-doom64",
+      "name": "Doom 64",
+      "category": "FPS",
+      "status": "prerelease",
+      "repo": "mr-finster/miyoo64",
+      "asset": "^Doom64-miyoo\\.zip$",
+      "layout": "app-to-ports",
+      "skip": [
+        "Emus/",
+        "Apps/",
+        "Roms/*(*)/"
+      ],
+      "dir": "Roms/PORTS/Games/Doom64",
+      "backup": [
+        "data/"
+      ],
+      "nobackup": ["data/data.ok", "data/doom64.wad", "data/doom64.wmd", "data/doom64.wsd", "data/doom64.wdd"],
+      "data": {
+        "rom": {
+          "system": "n64",
+          "name": "Doom 64 (USA) (version 1.0)",
+          "formats": [
+            "z64",
+            "v64",
+            "n64"
+          ],
+          "dest": "rom.z64",
+          "sha1": "799a588d73da3fcce8031026a8187da92b91c817",
+          "size": 8388608
+        },
+        "built": [
+          "data/data.ok"
+        ]
+      },
+      "get": "Doom 64 (USA), version 1.0 (not 1.1) dump as rom.z64 (SHA-1: 799a588d73da3fcce8031026a8187da92b91c817, 8 MB). Save as Roms/PORTS/Games/Doom64/rom.z64. Any .z64, .v64 or .n64 dump works (game data built on first start).",
+      "shortcut": {
+        "GameDataFile": "rom.z64",
+        "run": "launch.sh"
+      }
+    },
+    {
+      "id": "miyoo64-drmario64",
+      "name": "Dr. Mario 64",
+      "category": "Puzzle games",
+      "status": "prerelease",
+      "repo": "mr-finster/miyoo64",
+      "asset": "^DrMario64-miyoo\\.zip$",
+      "layout": "app-to-ports",
+      "skip": [
+        "Emus/",
+        "Apps/",
+        "Roms/*(*)/"
+      ],
+      "dir": "Roms/PORTS/Games/DrMario64",
+      "backup": [
+        "data/"
+      ],
+      "nobackup": ["data/drm.z64"],
+      "data": {
+        "rom": {
+          "system": "n64",
+          "name": "Dr. Mario 64 (USA)",
+          "formats": [
+            "z64",
+            "v64",
+            "n64"
+          ],
+          "dest": "rom.z64",
+          "sha1": "a130d3622ce40e0158db2da4247101f6e92206fc",
+          "size": 4194304
+        },
+        "built": [
+          "data/drm.z64"
+        ]
+      },
+      "get": "Dr. Mario 64 (USA) dump as rom.z64 (SHA-1: a130d3622ce40e0158db2da4247101f6e92206fc, 4 MB). Save as Roms/PORTS/Games/DrMario64/rom.z64. Any .z64, .v64 or .n64 dump works.",
+      "shortcut": {
+        "GameDataFile": "rom.z64",
+        "run": "launch.sh"
+      }
+    },
+    {
       "id": "miyoo64-fzerox",
       "name": "F-Zero X",
       "category": "Racing",
@@ -378,6 +460,47 @@
       }
     },
     {
+      "id": "miyoo64-kirby64",
+      "name": "Kirby 64",
+      "category": "Platform",
+      "status": "prerelease",
+      "repo": "mr-finster/miyoo64",
+      "asset": "^Kirby64-miyoo\\.zip$",
+      "layout": "app-to-ports",
+      "skip": [
+        "Emus/",
+        "Apps/",
+        "Roms/*(*)/"
+      ],
+      "dir": "Roms/PORTS/Games/Kirby64",
+      "backup": [
+        "data/"
+      ],
+      "nobackup": ["data/k64.z64"],
+      "data": {
+        "rom": {
+          "system": "n64",
+          "name": "Kirby 64: The Crystal Shards (USA)",
+          "formats": [
+            "z64",
+            "v64",
+            "n64"
+          ],
+          "dest": "rom.z64",
+          "sha1": "6cea2d46b929a3bb347b060a77fccc83526fb855",
+          "size": 33554432
+        },
+        "built": [
+          "data/k64.z64"
+        ]
+      },
+      "get": "Kirby 64: The Crystal Shards (USA) dump as rom.z64 (SHA-1: 6cea2d46b929a3bb347b060a77fccc83526fb855, 32 MB). Save as Roms/PORTS/Games/Kirby64/rom.z64. Any .z64, .v64 or .n64 dump works.",
+      "shortcut": {
+        "GameDataFile": "rom.z64",
+        "run": "launch.sh"
+      }
+    },
+    {
       "id": "miyoo64-majorasmask",
       "name": "Majora's Mask",
       "category": "Action",
@@ -453,6 +576,88 @@
         ]
       },
       "get": "Mario Kart 64 (USA) dump as rom.z64 (SHA-1: 579c48e211ae952530ffc8738709f078d5dd215e, 12 MB). Save as Roms/PORTS/Games/MarioKart64-mrfinster/rom.z64. Any .z64, .v64 or .n64 works (game data built on first start). This is mr-finster's port (miyoo64); the other Mario Kart 64 in the list is a separate port with its own folder and saves.",
+      "shortcut": {
+        "GameDataFile": "rom.z64",
+        "run": "launch.sh"
+      }
+    },
+    {
+      "id": "miyoo64-marioparty3",
+      "name": "Mario Party 3",
+      "category": "Arcade",
+      "status": "prerelease",
+      "repo": "mr-finster/miyoo64",
+      "asset": "^MarioParty3-miyoo\\.zip$",
+      "layout": "app-to-ports",
+      "skip": [
+        "Emus/",
+        "Apps/",
+        "Roms/*(*)/"
+      ],
+      "dir": "Roms/PORTS/Games/MarioParty3",
+      "backup": [
+        "data/"
+      ],
+      "nobackup": ["data/mp3.z64"],
+      "data": {
+        "rom": {
+          "system": "n64",
+          "name": "Mario Party 3 (USA)",
+          "formats": [
+            "z64",
+            "v64",
+            "n64"
+          ],
+          "dest": "rom.z64",
+          "sha1": "6beb80ff822b96bcf85dcdb512e8b2b7969d8259",
+          "size": 33554432
+        },
+        "built": [
+          "data/mp3.z64"
+        ]
+      },
+      "get": "Mario Party 3 (USA) dump as rom.z64 (SHA-1: 6beb80ff822b96bcf85dcdb512e8b2b7969d8259, 32 MB). Save as Roms/PORTS/Games/MarioParty3/rom.z64. Any .z64, .v64 or .n64 dump works.",
+      "shortcut": {
+        "GameDataFile": "rom.z64",
+        "run": "launch.sh"
+      }
+    },
+    {
+      "id": "miyoo64-megaman64",
+      "name": "Mega Man 64",
+      "category": "Action",
+      "status": "prerelease",
+      "repo": "mr-finster/miyoo64",
+      "asset": "^MegaMan64-miyoo\\.zip$",
+      "layout": "app-to-ports",
+      "skip": [
+        "Emus/",
+        "Apps/",
+        "Roms/*(*)/"
+      ],
+      "dir": "Roms/PORTS/Games/MegaMan64",
+      "backup": [
+        "data/"
+      ],
+      "nobackup": ["data/mm64.z64"],
+      "data": {
+        "rom": {
+          "system": "n64",
+          "name": "Mega Man 64 (USA)",
+          "formats": [
+            "z64",
+            "v64",
+            "n64"
+          ],
+          "dest": "rom.z64",
+          "sha1": "f24fe0aff01aec018e2dd558ec4f076cf328129f",
+          "size": 33554432
+        },
+        "built": [
+          "data/mm64.z64"
+        ]
+      },
+      "get": "Mega Man 64 (USA) dump as rom.z64 (SHA-1: f24fe0aff01aec018e2dd558ec4f076cf328129f, 32 MB). Save as Roms/PORTS/Games/MegaMan64/rom.z64. Any .z64, .v64 or .n64 dump works.",
       "shortcut": {
         "GameDataFile": "rom.z64",
         "run": "launch.sh"
@@ -652,6 +857,88 @@
       }
     },
     {
+      "id": "miyoo64-pokemonsnap",
+      "name": "Pokemon Snap",
+      "category": "Simulation",
+      "status": "prerelease",
+      "repo": "mr-finster/miyoo64",
+      "asset": "^PokemonSnap-miyoo\\.zip$",
+      "layout": "app-to-ports",
+      "skip": [
+        "Emus/",
+        "Apps/",
+        "Roms/*(*)/"
+      ],
+      "dir": "Roms/PORTS/Games/PokemonSnap",
+      "backup": [
+        "data/"
+      ],
+      "nobackup": ["data/snap.z64"],
+      "data": {
+        "rom": {
+          "system": "n64",
+          "name": "Pokemon Snap (USA)",
+          "formats": [
+            "z64",
+            "v64",
+            "n64"
+          ],
+          "dest": "rom.z64",
+          "sha1": "edc7c49cc568c045fe48be0d18011c30f393cbaf",
+          "size": 16777216
+        },
+        "built": [
+          "data/snap.z64"
+        ]
+      },
+      "get": "Pokemon Snap (USA) dump as rom.z64 (SHA-1: edc7c49cc568c045fe48be0d18011c30f393cbaf, 16 MB). Save as Roms/PORTS/Games/PokemonSnap/rom.z64. Any .z64, .v64 or .n64 dump works.",
+      "shortcut": {
+        "GameDataFile": "rom.z64",
+        "run": "launch.sh"
+      }
+    },
+    {
+      "id": "miyoo64-quest64",
+      "name": "Quest 64",
+      "category": "RPG",
+      "status": "prerelease",
+      "repo": "mr-finster/miyoo64",
+      "asset": "^Quest64-miyoo\\.zip$",
+      "layout": "app-to-ports",
+      "skip": [
+        "Emus/",
+        "Apps/",
+        "Roms/*(*)/"
+      ],
+      "dir": "Roms/PORTS/Games/Quest64",
+      "backup": [
+        "data/"
+      ],
+      "nobackup": ["data/q64.z64"],
+      "data": {
+        "rom": {
+          "system": "n64",
+          "name": "Quest 64 (USA)",
+          "formats": [
+            "z64",
+            "v64",
+            "n64"
+          ],
+          "dest": "rom.z64",
+          "sha1": "91b96e938c6d91699057fad91d726ee5a23ce33a",
+          "size": 16777216
+        },
+        "built": [
+          "data/q64.z64"
+        ]
+      },
+      "get": "Quest 64 (USA) dump as rom.z64 (SHA-1: 91b96e938c6d91699057fad91d726ee5a23ce33a, 16 MB). Save as Roms/PORTS/Games/Quest64/rom.z64. Any .z64, .v64 or .n64 dump works.",
+      "shortcut": {
+        "GameDataFile": "rom.z64",
+        "run": "launch.sh"
+      }
+    },
+    {
       "id": "miyoo64-starfox64",
       "name": "Star Fox 64",
       "category": "Action",
@@ -763,11 +1050,93 @@
       }
     },
     {
+      "id": "miyoo64-waverace64",
+      "name": "Wave Race 64",
+      "category": "Racing",
+      "status": "prerelease",
+      "repo": "mr-finster/miyoo64",
+      "asset": "^WaveRace64-miyoo\\.zip$",
+      "layout": "app-to-ports",
+      "skip": [
+        "Emus/",
+        "Apps/",
+        "Roms/*(*)/"
+      ],
+      "dir": "Roms/PORTS/Games/WaveRace64",
+      "backup": [
+        "data/"
+      ],
+      "nobackup": ["data/wr64.z64"],
+      "data": {
+        "rom": {
+          "system": "n64",
+          "name": "Wave Race 64 (USA)",
+          "formats": [
+            "z64",
+            "v64",
+            "n64"
+          ],
+          "dest": "rom.z64",
+          "sha1": "887ab588c2ecc64c52fb2065f06b0a1ee4af13dc",
+          "size": 8388608
+        },
+        "built": [
+          "data/wr64.z64"
+        ]
+      },
+      "get": "Wave Race 64 (USA), the first version (Rev 0, not 1.1) dump as rom.z64 (SHA-1: 887ab588c2ecc64c52fb2065f06b0a1ee4af13dc, 8 MB). Save as Roms/PORTS/Games/WaveRace64/rom.z64. Any .z64, .v64 or .n64 dump works.",
+      "shortcut": {
+        "GameDataFile": "rom.z64",
+        "run": "launch.sh"
+      }
+    },
+    {
+      "id": "miyoo64-yoshisstory",
+      "name": "Yoshi's Story",
+      "category": "Platform",
+      "status": "prerelease",
+      "repo": "mr-finster/miyoo64",
+      "asset": "^YoshiStory-miyoo\\.zip$",
+      "layout": "app-to-ports",
+      "skip": [
+        "Emus/",
+        "Apps/",
+        "Roms/*(*)/"
+      ],
+      "dir": "Roms/PORTS/Games/YoshisStory",
+      "backup": [
+        "data/"
+      ],
+      "nobackup": ["data/ys.z64"],
+      "data": {
+        "rom": {
+          "system": "n64",
+          "name": "Yoshi's Story (USA)",
+          "formats": [
+            "z64",
+            "v64",
+            "n64"
+          ],
+          "dest": "rom.z64",
+          "sha1": "b13072fef6c6df48c07d8822c01e5bc59036f6da",
+          "size": 16777216
+        },
+        "built": [
+          "data/ys.z64"
+        ]
+      },
+      "get": "Yoshi's Story (USA) dump as rom.z64 (SHA-1: b13072fef6c6df48c07d8822c01e5bc59036f6da, 16 MB). Save as Roms/PORTS/Games/YoshisStory/rom.z64. Any .z64, .v64 or .n64 dump works.",
+      "shortcut": {
+        "GameDataFile": "rom.z64",
+        "run": "launch.sh"
+      }
+    },
+    {
       "id": "pvz",
       "name": "Plants vs. Zombies",
       "category": "Strategy",
       "repo": "Fnava1/pvz-portable-miyoo-",
-      "asset": "^PvZ_MiyooMiniPlus_.*\\.zip$",
+      "asset": "^PvZ_MiyooMiniPlus(_v[0-9.]+)?\\.zip$",
       "layout": "sdcard-root",
       "dir": "Roms/PORTS/Games/Plants vs. Zombies",
       "data": {
@@ -787,8 +1156,11 @@
       "category": "Puzzle games",
       "status": "experimental",
       "repo": "Fnava1/zuma-deluxe-miyoo",
-      "asset": null,
+      "asset": "^Zuma(_Deluxe_Port_Standalone|\\.[0-9.]+[a-z]?)\\.zip$",
       "layout": "sdcard-root",
+      "skip": [
+        "Roms/PORTS/Imgs/cover.png"
+      ],
       "dir": "Roms/PORTS/Games/Zuma Deluxe",
       "data": {
         "required_any": [
@@ -796,13 +1168,17 @@
           "levels/"
         ],
         "optional": [
-          "music/zuma.it"
+          "fonts/",
+          "images/",
+          "properties/",
+          "sounds/",
+          "music/"
         ]
       },
       "backup": [
         "userdata/"
       ],
-      "get": "Zuma Deluxe PC version (Steam, EA App, or PopCap CD). Use Launcher.py from the port repo (github.com/Fnava1/zuma-deluxe-miyoo) on your PC to convert music and pack assets into dist/Zuma_Deluxe_MiyooMini.zip, then extract it to your SD card. Alternatively, copy main.pak or loose asset folders into Roms/PORTS/Games/Zuma Deluxe/."
+      "get": "Zuma Deluxe PC version (Steam, EA App, or PopCap CD). Copy the folders fonts, images, levels, properties, sounds and music from your PC game installation into Roms/PORTS/Games/Zuma Deluxe/. On first launch, the game packs them into main.pak and converts the music."
     },
     {
       "id": "frozenbubble",

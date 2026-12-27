@@ -79,15 +79,15 @@ updates.
 
 ## Ports
 
-Racing: Mario Kart 64 (two ports: cacuracaptors' and mr-finster's), Diddy Kong Racing, F-Zero X ·
-FPS: Quake, Quake II, GoldenEye 007, Perfect Dark, Hexen II · Platform: Super Mario 64, Banjo-Kazooie,
-Tomb Raider, Cave Story (NXEngine), Prehistorik (1991) · Action: Ocarina of Time (two ports: cacuracaptors' and
-mr-finster's), Majora's Mask, Star Fox 64, Super Smash Bros., C-Dogs, OpenTyrian · RPG: Fallout,
-Fallout 2, Paper Mario, Mines of Moria, Monk Tower · Arcade: 3D Pinball Space Cadet, SkiFree,
-Tennis Vs Zombies · Puzzle games: Frozen Bubble, Panel Attack, Wizznic, Dinothawr, The New Tetris ·
-Reflex: Hocoslamfy · Strategy: Plants vs. Zombies · Simulation: Harvest Moon 64, Pilotwings 64 ·
-Sports: Sensible World of Soccer (OpenSWOS).
-Coming when its author publishes a release: Zuma Deluxe.
+Racing: Mario Kart 64 (two ports: cacuracaptors' and mr-finster's), Diddy Kong Racing, F-Zero X,
+Wave Race 64 · FPS: Quake, Quake II, Doom 64, GoldenEye 007, Perfect Dark, Hexen II · Platform:
+Super Mario 64, Banjo-Kazooie, Kirby 64, Yoshi's Story, Tomb Raider, Cave Story (NXEngine),
+Prehistorik (1991) · Action: Ocarina of Time (two ports: cacuracaptors' and mr-finster's), Majora's
+Mask, Mega Man 64, Star Fox 64, Super Smash Bros., C-Dogs, OpenTyrian · RPG: Fallout, Fallout 2,
+Paper Mario, Quest 64, Mines of Moria, Monk Tower · Arcade: 3D Pinball Space Cadet, Mario Party 3,
+SkiFree, Tennis Vs Zombies · Puzzle games: Frozen Bubble, Panel Attack, Wizznic, Dinothawr,
+Dr. Mario 64, The New Tetris, Zuma Deluxe · Reflex: Hocoslamfy · Strategy: Plants vs. Zombies ·
+Simulation: Harvest Moon 64, Pilotwings 64, Pokemon Snap · Sports: Sensible World of Soccer (OpenSWOS).
 
 All credit goes to the ports' authors; Port Manager only fetches their releases. C-Dogs,
 OpenTyrian, Cave Story, Hocoslamfy, Wizznic and Dinothawr come from Onion's
