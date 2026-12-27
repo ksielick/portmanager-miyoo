@@ -7,14 +7,14 @@ Newest first within each section. Plan: `PLAN.md`; catalog format: `CATALOG.md`.
 The agent that ends a session rewrites this section (rules: the `handheld-ports` skill,
 "Working alongside the other agent").
 
-- Updated: 2026-12-27, claude (catalog: nine miyoo64 1.7.0 games, Zuma's release, PvZ's zip name)
-- Branch: `miyoo64-1.7-games` (one commit on top of `main`), local only, not pushed: every
+- Updated: 2026-12-27, claude (catalog: nine miyoo64 1.7.0 games, Spelunky Classic,
+  Mr. Rescue, Risk of Rain, Zuma's release, PvZ's zip name)
+- Branch: `miyoo64-1.7-games` (two commits on top of `main`), local only, not pushed: every
   device reads `catalog.json` from `main`, so it goes there on the owner's word
 - In progress: nothing. No program change, so no new Port Manager version is needed
 - Uncommitted files left in the working tree: none
 - Review wanted: nothing
-- Next step: merge into `main` and push; try the new games on the console (not done yet);
-  the owner picks from the new ports found on the authors' GitHubs (section below)
+- Next step: merge into `main` and push; try the new games on the console (not done yet)
 
 ## miyoo64 1.7.0: nine new games; Zuma Deluxe and PvZ entries (2026-12-27, catalog only)
 
@@ -34,11 +34,11 @@ The agent that ends a session rewrites this section (rules: the `handheld-ports`
 - Plants vs. Zombies: 1.2.0 (2026-11-23) renamed its zip to `PvZ_MiyooMiniPlus.zip` (no version),
   so Port Manager found "no matching file" since then. The pattern takes both names and leaves
   out 1.2.1's `PVZ.hotfix-binary.zip` (the full zip has the same binary, SHA-256 compared).
-- All 49 entries' patterns checked against the latest releases: one match each.
-- The A-Z list has 49 entries: nine scenarios that walk it got new steps (F-Zero X 8, Frozen Bubble
-  11, Hocoslamfy 15, Majora's Mask 17, Mario Kart 64 (mr-finster) 19, Panel Attack 26, Sensible
-  World of Soccer 36, Zuma Deluxe 48).
-- Emulator, on this PC in WSL1: all 44 scenarios pass, and so do 11 throwaway ones that install
+- All entries' patterns checked against the latest releases: one match each.
+- The A-Z list has 52 entries: nine scenarios that walk it got new steps (F-Zero X 8, Frozen Bubble
+  11, Hocoslamfy 15, Majora's Mask 17, Mario Kart 64 (mr-finster) 19, Panel Attack 27, Sensible
+  World of Soccer 38, Zuma Deluxe 51).
+- Emulator, on this PC in WSL1: all 44 scenarios pass, and so do 14 throwaway ones that install
   each new game, Zuma and PvZ. **The emulator does run locally**: Windows' `EMU=1 src/build.sh`,
   then `miyoo-emu.py run` in WSL with `--qemu` naming a wrapper for `qemu-arm -B 0x100000000`.
   - Work on a copy with LF line endings, on WSL's own disk.
@@ -46,12 +46,17 @@ The agent that ends a session rewrites this section (rules: the `handheld-ports`
   - Without a token, GitHub's 60 requests an hour run out halfway through the full set.
 - Not run on the console yet.
 
-### New ports by the catalog's authors (GitHub search, 2026-12-27; none added)
+### New ports by the catalog's authors (GitHub search, 2026-12-27)
 
-- Fit the clean-ports rule: snyderman3000's Spelunky Classic (`spelunky-onionOS`, GPL-3.0) and
-  Mr. Rescue (`mrrescue-mm-`, MIT/zlib, LÖVE), both free and complete; Fnava1's Risk of Rain
-  (`risk-of-rain-miyoo`, MIT, the player's `data.win`), which runs on a rebuilt GameMaker runtime
-  (Butterscotch), so whether that is a compatibility layer is the owner's call.
+- Added on the owner's word, all `sdcard-root`:
+  - Spelunky Classic (snyderman3000/spelunky-onionOS, GPL-3.0; dbeef's Spelunky-PSP): free and
+    complete, saves nothing (no file writes in Spelunky-PSP), so no `backup`.
+  - Mr. Rescue (snyderman3000/mrrescue-mm-, MIT/zlib, LÖVE): free and complete, saves in `data/`.
+  - Risk of Rain (Fnava1/risk-of-rain-miyoo, MIT, on Butterscotch, AGPL-3.0): an open rebuild of the
+    GameMaker runtime. The owner accepts that as native (rule in `CATALOG.md`). Needs the player's
+    `data.win` (or `Risk of Rain.exe`, from which it takes `data.win`) and the `.ogg` music. Saves:
+    `Save.ini`, `Prefs.ini`, `autosave.state`. Its `launch.sh` clocks the Mini Plus at 1800 MHz while
+    it runs and puts 1200 MHz back on exit.
 - Don't fit: Gravity Circuit (snyderman3000, no source in the repo), PeggleMini (Fnava1: no licence,
   .NET runtime, assets from another repo's release), ZenoniaMini (Fnava1: no licence, wrapper around
   the Android game), Space Shooter (snyderman3000: an `App/` test project).

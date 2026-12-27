@@ -5,17 +5,18 @@ press 8 DOWN / press 9 DOWN / press 10 DOWN / press 11 DOWN / press 12 DOWN / pr
 press 14 DOWN / press 15 DOWN / press 16 DOWN / press 17 DOWN / press 18 DOWN / press 19 DOWN
 press 20 DOWN / press 21 DOWN / press 22 DOWN
 press 23 DOWN / press 24 DOWN / press 25 DOWN / press 26 DOWN / press 27 DOWN
-press 28 A       # details: Panel Attack
-press 29 A       # check
-press 30 A       # install
-press 31 A       # yes
-press 32 B       # result
-press 33 B       # details
-press 34 B       # all ports
-press 35 B       # exit
+press 28 DOWN
+press 29 A       # details: Panel Attack
+press 30 A       # check
+press 31 A       # install
+press 32 A       # yes
+press 33 B       # result
+press 34 B       # details
+press 35 B       # all ports
+press 36 B       # exit
 timeout 600
 shots every:1
-min_frames 29
+min_frames 30
 assert_exists Roms/PORTS/Games/PanelAttack/launch.sh
 assert_exists "Roms/PORTS/Shortcuts/Puzzle games/Panel Attack.port"
 assert_not_exists "Roms/PORTS/Shortcuts/Puzzle games/Panel Attack.notfound"

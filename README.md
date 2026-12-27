@@ -82,8 +82,9 @@ updates.
 Racing: Mario Kart 64 (two ports: cacuracaptors' and mr-finster's), Diddy Kong Racing, F-Zero X,
 Wave Race 64 · FPS: Quake, Quake II, Doom 64, GoldenEye 007, Perfect Dark, Hexen II · Platform:
 Super Mario 64, Banjo-Kazooie, Kirby 64, Yoshi's Story, Tomb Raider, Cave Story (NXEngine),
-Prehistorik (1991) · Action: Ocarina of Time (two ports: cacuracaptors' and mr-finster's), Majora's
-Mask, Mega Man 64, Star Fox 64, Super Smash Bros., C-Dogs, OpenTyrian · RPG: Fallout, Fallout 2,
+Prehistorik (1991), Spelunky Classic, Mr. Rescue · Action: Ocarina of Time (two ports: cacuracaptors' and mr-finster's), Majora's
+Mask, Mega Man 64, Star Fox 64, Super Smash Bros., Risk of Rain,
+C-Dogs, OpenTyrian · RPG: Fallout, Fallout 2,
 Paper Mario, Quest 64, Mines of Moria, Monk Tower · Arcade: 3D Pinball Space Cadet, Mario Party 3,
 SkiFree, Tennis Vs Zombies · Puzzle games: Frozen Bubble, Panel Attack, Wizznic, Dinothawr,
 Dr. Mario 64, The New Tetris, Zuma Deluxe · Reflex: Hocoslamfy · Strategy: Plants vs. Zombies ·

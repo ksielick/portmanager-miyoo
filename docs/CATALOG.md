@@ -14,7 +14,8 @@ Plan: `PLAN.md`; decisions, findings and the state of the owner's card: `NOTES.m
   deleted; replaced files are backed up first.
 - **Only clean ports** (owner, 2026-10-19):
   - open source, with the source on GitHub (not only release zips);
-  - native, with no Java emulation (FreeJ2ME) or other emulation or compatibility layer;
+  - native, with no Java emulation (FreeJ2ME) or other emulation or compatibility layer; an open
+    rebuild of the game's own engine is fine (Risk of Rain on Butterscotch: owner, 2026-12-27);
   - preparing the player's own game files on a PC is fine (Zuma Deluxe's `Launcher.py`
     packs them and converts the music): Port Manager never installs game data anyway, and
     `get` describes the step. The port's program itself must come from a release Port
@@ -82,8 +83,8 @@ Categories (Onion's names, plus RPG; confirmed by the owner 2026-10-17; Sports a
 |---|---|
 | Racing | Mario Kart 64, Mario Kart 64 (mr-finster), Diddy Kong Racing, F-Zero X, Wave Race 64 |
 | FPS | Quake, Quake II, Doom 64, GoldenEye 007, Perfect Dark, Hexen II |
-| Platform | Super Mario 64, Banjo-Kazooie, Kirby 64, Yoshi's Story, Tomb Raider, Cave Story (NXEngine), Prehistorik (1991) |
-| Action | Ocarina of Time, Zelda - Ocarina of Time (cacuracaptors), Majora's Mask, Mega Man 64, Star Fox 64, Super Smash Bros., C-Dogs, OpenTyrian |
+| Platform | Super Mario 64, Banjo-Kazooie, Kirby 64, Yoshi's Story, Tomb Raider, Cave Story (NXEngine), Prehistorik (1991), Spelunky Classic, Mr. Rescue |
+| Action | Ocarina of Time, Zelda - Ocarina of Time (cacuracaptors), Majora's Mask, Mega Man 64, Star Fox 64, Super Smash Bros., Risk of Rain, C-Dogs, OpenTyrian |
 | RPG | Fallout, Fallout 2, Paper Mario, Quest 64, Mines of Moria, Monk Tower |
 | Arcade | 3D Pinball Space Cadet, Mario Party 3, SkiFree, Tennis Vs Zombies |
 | Strategy | Plants vs. Zombies |

@@ -1181,6 +1181,32 @@
       "get": "Zuma Deluxe PC version (Steam, EA App, or PopCap CD). Copy the folders fonts, images, levels, properties, sounds and music from your PC game installation into Roms/PORTS/Games/Zuma Deluxe/. On first launch, the game packs them into main.pak and converts the music."
     },
     {
+      "id": "riskofrain",
+      "name": "Risk of Rain",
+      "category": "Action",
+      "status": "playable",
+      "repo": "Fnava1/risk-of-rain-miyoo",
+      "asset": "^Risk_of_Rain_MiyooMini(Plus)?\\.zip$",
+      "layout": "sdcard-root",
+      "dir": "Roms/PORTS/Games/Risk of Rain",
+      "backup": [
+        "Save.ini",
+        "Prefs.ini",
+        "autosave.state"
+      ],
+      "data": {
+        "required_any": [
+          "data.win",
+          "Risk of Rain.exe",
+          "data_mmp.win"
+        ],
+        "optional": [
+          "*.ogg"
+        ]
+      },
+      "get": "Risk of Rain (2013), PC version (Steam or GOG), not Risk of Rain Returns. Copy data.win (or Risk of Rain.exe, if there is no data.win) and all the .ogg music files from your PC game installation into Roms/PORTS/Games/Risk of Rain/. The first launch prepares them."
+    },
+    {
       "id": "frozenbubble",
       "name": "Frozen Bubble",
       "category": "Puzzle games",
@@ -1200,6 +1226,29 @@
       "asset": "^PanelAttack-miyoo-v.*\\.zip$",
       "layout": "sdcard-root",
       "dir": "Roms/PORTS/Games/PanelAttack",
+      "data": null
+    },
+    {
+      "id": "spelunky",
+      "name": "Spelunky Classic",
+      "category": "Platform",
+      "repo": "snyderman3000/spelunky-onionOS",
+      "asset": "^Spelunky-miyoo-v.*\\.zip$",
+      "layout": "sdcard-root",
+      "dir": "Roms/PORTS/Games/Spelunky",
+      "data": null
+    },
+    {
+      "id": "mrrescue",
+      "name": "Mr. Rescue",
+      "category": "Platform",
+      "repo": "snyderman3000/mrrescue-mm-",
+      "asset": "^MrRescue-miyoo-v.*\\.zip$",
+      "layout": "sdcard-root",
+      "dir": "Roms/PORTS/Games/MrRescue",
+      "backup": [
+        "data/"
+      ],
       "data": null
     },
     {
