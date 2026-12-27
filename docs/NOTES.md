@@ -9,13 +9,13 @@ The agent that ends a session rewrites this section (rules: the `handheld-ports`
 
 - Updated: 2026-12-27, claude (catalog: nine miyoo64 1.7.0 games, Spelunky Classic,
   Mr. Rescue, Risk of Rain, Zuma's release, PvZ's zip name)
-- Branch: `main` (merged from `miyoo64-1.7-games` and pushed on 2026-12-27)
-- In progress: nothing. No program change, so no new Port Manager version is needed
+- Branch: `main`
+- In progress: v1.2.14, a catalog-only release (as v1.2.10): version, `CHANGELOG.md` and
+  `docs/releases/v1.2.14.md` are ready. Pushing the tag `v1.2.14` publishes it, on the owner's word
 - Uncommitted files left in the working tree: none
 - Review wanted: nothing
-- Next step: try the new games on the console (not done yet). Right ROMs at hand: Kirby 64,
-  Mario Party 3, Mega Man 64, Yoshi's Story; missing: Doom 64, Dr. Mario 64, Pokemon Snap,
-  Quest 64, Wave Race 64 (USA rev 0)
+- Next step: try the new games on the console (not done yet). The right ROMs of all nine
+  miyoo64 games are in their folders on the card since 2026-12-27
 
 ## miyoo64 1.7.0: nine new games; Zuma Deluxe and PvZ entries (2026-12-27, catalog only)
 

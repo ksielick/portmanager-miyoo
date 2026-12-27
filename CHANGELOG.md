@@ -4,6 +4,20 @@ All notable changes to Port Manager are documented here. Releases are published 
 
 ---
 
+## [v1.2.14] - 2026-12-27
+
+Catalog only, no program change.
+
+### Added
+- **Nine games from mr-finster's miyoo64 1.7.0**: Doom 64, Dr. Mario 64, Kirby 64, Mario Party 3, Mega Man 64, Pokemon Snap, Quest 64, Wave Race 64 and Yoshi's Story (all Beta).
+- **Spelunky Classic** and **Mr. Rescue** by snyderman3000, **Risk of Rain** by Fnava1.
+- **Zuma Deluxe** can be installed now that its author publishes releases (experimental).
+
+### Fixed
+- **Plants vs. Zombies could not be installed or updated** ("the release has no matching file"): 1.2.0 renamed its download to `PvZ_MiyooMiniPlus.zip`. The catalog matches both names.
+
+---
+
 ## [v1.2.13] - 2026-11-28
 
 ### Added
