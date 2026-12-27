@@ -12,8 +12,9 @@ The agent that ends a session rewrites this section (rules: the `handheld-ports`
 - In progress: nothing. v1.2.16 (updates and notes per game) is released
 - Uncommitted files left in the working tree: none
 - Review wanted: nothing
-- Next step: try v1.2.16 and the new games on the console (not done yet). The right ROMs of all
-  nine miyoo64 games are in their folders on the card since 2026-12-27
+- v1.2.16 works on the console (owner, 2026-12-27)
+- Next step: when mr-finster's next new game comes, check that its pull request opens. The right ROMs
+  of the nine miyoo64 games are in their folders on the card
 
 ## Updates and notes per game (2026-12-27, for v1.2.16)
 
