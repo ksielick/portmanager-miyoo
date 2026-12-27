@@ -110,6 +110,23 @@ Categories (Onion's names, plus RPG; confirmed by the owner 2026-10-17; Sports a
   PyGame ports (need Python), and ports needing the player's game data (Doom, Duke, Quake,
   Diablo, Blood...): their required files to be taken from the owner's console.
 
+## New miyoo64 games: a pull request by itself (2026-12-27)
+
+`releases-index.yml` looks every half hour for zips in mr-finster/miyoo64's latest release that no
+entry's `asset` takes (European versions and `Miyoo64-all` aside) and starts `new-ports.yml`. That
+runs `tools/new_ports.py`, installs each new game in the emulator, runs the usual scenarios with the
+new catalog, and opens a pull request. **Merging it publishes the games** (every device reads
+`main`); closing it means they aren't offered again. One pull request is open at a time.
+
+- From the author's `miyoo/game.json` and the zip: name, folder, ROM, SHA-1, size, and the copy of the
+  ROM the game keeps (`built`, `nobackup`), found as `data/<x>.z64` in its program. Beta comes from
+  the README's table.
+- The category isn't in his files: a table of N64 titles in `new_ports.py`, else a guess that the
+  pull request points out.
+- A game that isn't laid out like the others is named in the pull request (or in an issue, when there
+  is no other), not added.
+- By hand: Actions > New games > Run workflow, with the zips' names.
+
 ## miyoo64 outside App/ (checked in its sources, 2026-10-17)
 
 miyoo64's `launch.sh` starts with `cd "$(dirname "$0")"` and the games find `data/` next to

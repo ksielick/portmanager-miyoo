@@ -1,0 +1,138 @@
+name: New games
+
+# New games in mr-finster/miyoo64's release, as a pull request for the owner: catalog entries,
+# README, docs/CATALOG.md, and an emulator run that installs each of them. Started by
+# releases-index.yml when it sees a zip no entry takes. Players get them when it is merged.
+
+on:
+  workflow_dispatch:
+    inputs:
+      zips:
+        description: 'Zips of the latest miyoo64 release, space separated (e.g. WaveRace64-miyoo.zip)'
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: new-ports
+
+jobs:
+  prepare: # handles the downloaded files, so it can't write to the repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      added: ${{ steps.add.outputs.added }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Write the entries
+        id: add
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ZIPS: ${{ inputs.zips }}
+        run: |
+          mkdir -p out list
+          python3 tools/releases_index.py catalog.json list/releases.json
+          set -f
+          python3 tools/new_ports.py add list/releases.json out $ZIPS
+          if [ -s out/added.txt ]; then echo "added=yes" >> "$GITHUB_OUTPUT"; fi
+          git diff --stat
+
+      - name: Check the catalog
+        if: steps.add.outputs.added
+        run: npx --yes ajv-cli@5.0.0 validate --spec=draft7 --all-errors -s catalog.schema.json -d catalog.json
+
+      - name: Toolchain and dependencies (cache)
+        if: steps.add.outputs.added
+        uses: actions/cache@v4
+        with:
+          path: miyoo/emu/deps
+          key: miyoo-deps-${{ runner.arch }}-${{ hashFiles('miyoo/emu/setup.sh') }}
+
+      - name: Build for the emulator
+        if: steps.add.outputs.added
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash miyoo/emu/setup.sh
+          EMU=1 bash src/build.sh
+
+      # a failed test doesn't stop the pull request: it says so
+      - name: Install each new game in the emulator, and run the usual scenarios
+        if: steps.add.outputs.added
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          emu="python3 miyoo/emu/miyoo-emu.py run --bin build/miyoo_emu/portmanager_emu"
+          new=passed; all=passed
+          $emu --out results/new $(ls out/scenarios/*.scn) || new="**failed**"
+          $emu --out results/all || all="**failed**"
+          { echo; echo "### Emulator"; echo
+            echo "- installing each new game: $new"
+            echo "- the usual scenarios with the new catalog: $all"
+            echo "- [the run, with screenshots]($RUN)"; } >> out/body.md
+
+      - name: The changes, for the next job
+        run: |
+          git diff --binary -- catalog.json README.md docs/CATALOG.md > out/change.patch
+          cat out/body.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: new-ports
+          path: |
+            out
+            results/new/**/contact.png
+            results/*/summary.md
+          retention-days: 30
+
+  propose:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: new-ports
+          path: ${{ runner.temp }}/new
+
+      - name: Pull request
+        if: needs.prepare.outputs.added
+        run: |
+          out="$RUNNER_TEMP/new/out"
+          branch="new-ports/$GITHUB_RUN_ID"
+          title="$(head -c 200 "$out/title.txt")"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git apply --index "$out/change.patch"
+          git commit -q -m "catalog: $title"
+          git push -q origin "$branch"
+          if ! gh pr create --base main --head "$branch" --title "$title" --body-file "$out/body.md" --assignee "$GITHUB_REPOSITORY_OWNER"; then
+            # Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests" is off
+            { echo "**Open the pull request here: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1**"
+              echo; cat "$out/body.md"; } > body.md
+            gh issue create --title "$title" --body-file body.md --assignee "$GITHUB_REPOSITORY_OWNER"
+          fi
+
+      - name: Issue, when no entry could be prepared
+        if: ${{ !needs.prepare.outputs.added }}
+        run: |
+          gh issue create --title "$(head -c 200 "$RUNNER_TEMP/new/out/title.txt")" \
+            --body-file "$RUNNER_TEMP/new/out/body.md" --assignee "$GITHUB_REPOSITORY_OWNER"

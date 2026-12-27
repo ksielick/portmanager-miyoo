@@ -7,13 +7,30 @@ Newest first within each section. Plan: `PLAN.md`; catalog format: `CATALOG.md`.
 The agent that ends a session rewrites this section (rules: the `handheld-ports` skill,
 "Working alongside the other agent").
 
-- Updated: 2026-12-27, claude (v1.2.15: the release list; v1.2.14: twelve new games)
+- Updated: 2026-12-27, claude (new miyoo64 games as pull requests; v1.2.15: the release list)
 - Branch: `main`
 - In progress: nothing. v1.2.14 (catalog-only) and v1.2.15 (the release list) are released
 - Uncommitted files left in the working tree: none
 - Review wanted: nothing
 - Next step: try v1.2.15 and the new games on the console (not done yet). The right ROMs of all
   nine miyoo64 games are in their folders on the card since 2026-12-27
+
+## New miyoo64 games come as a pull request (2026-12-27, workflows only)
+
+- Owner: yes, with his approval. How it works: `docs/CATALOG.md`. Dr. Mario 64 had been out for three
+  weeks before it was added by hand.
+- `tools/new_ports.py` checked against the 24 hand-made entries: names, folders, ids, assets, categories,
+  ROMs and `built` agree, except where an entry has hand-written facts: older games' packs
+  (`nobackup`), Doom 64's converted files, wording of `get`, "Super Smash Bros.". For the games with
+  other files than `data/<x>.z64` the pull request asks to check.
+- Simulated with six games taken out of a copy of the catalog: all found again, put back in the same
+  places, installed in the emulator.
+- The job that handles the author's files has a read-only token; another one opens the pull request.
+  That needs the repository setting "Allow GitHub Actions to create and approve pull requests";
+  without it an issue with a link to open the pull request comes instead.
+- Emulator: `goto <frame> "<name>"` in a scenario presses Down to that port, however many come before it;
+  frames after it are written as if it were one press. Nine scenarios use it, so a new entry no longer
+  breaks them.
 
 ## The release list: one download instead of an API request per repo (2026-12-27, for v1.2.15)
 

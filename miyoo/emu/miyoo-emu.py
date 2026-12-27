@@ -56,6 +56,7 @@ class Scenario:
         self.assert_log_order = []
         self.files = []  # (path, text or None to remove) set up before the run
         self.offline = False
+        self.gotos = []  # (frame as written, frames it took beyond that one)
         self.parse()
 
     def parse(self):
@@ -76,6 +77,9 @@ class Scenario:
         def fail(msg):
             raise SystemExit(f"{self.path}:{n}: {msg}")
 
+        def frame(s):
+            return int(s) + sum(more for at, more in self.gotos if int(s) > at)
+
         def key(k):
             k = k.upper()
             if k not in KEYS:
@@ -87,9 +91,9 @@ class Scenario:
             if d == "args":
                 self.args += a
             elif d == "frames":
-                self.frames = int(a[0])
+                self.frames = frame(a[0])
             elif d == "min_frames":
-                self.min_frames = int(a[0])
+                self.min_frames = frame(a[0])
             elif d == "timeout":
                 self.timeout = int(a[0])
             elif d == "shots":
@@ -97,15 +101,26 @@ class Scenario:
                     if s.startswith("every:"):
                         self.shot_every = int(s[6:])
                     else:
-                        self.shots.append(int(s))
+                        self.shots.append(frame(s))
             elif d == "nonblank":
-                self.nonblank += [int(s) for s in a]
+                self.nonblank += [frame(s) for s in a]
             elif d == "press":
-                f = int(a[0])
+                f = frame(a[0])
                 k = key(a[1])
                 self.events += [(f, k, 1), (f, k, 0)]
+            elif d == "goto":
+                # from the top of All ports (A-Z) to the entry of that name, however many come
+                # before it; the frames after it are written as if it were one press
+                f = frame(a[0])
+                names = self.all_ports()
+                if a[1] not in names:
+                    fail(f"no port named {a[1]}")
+                downs = names.index(a[1])
+                for i in range(downs):
+                    self.events += [(f + i, "DOWN", 1), (f + i, "DOWN", 0)]
+                self.gotos.append((int(a[0]), downs - 1))
             elif d in ("down", "up"):
-                self.events.append((int(a[0]), key(a[1]), 1 if d == "down" else 0))
+                self.events.append((frame(a[0]), key(a[1]), 1 if d == "down" else 0))
             elif d == "env":
                 for env_entry in a:
                     if "=" in env_entry:
@@ -137,6 +152,16 @@ class Scenario:
                 fail(f"unknown directive {d}")
         except (IndexError, ValueError):
             fail("bad arguments: " + " ".join(w))
+
+
+    def all_ports(self):
+        """The names in All ports, in its order: the catalog and the scenario's local one"""
+        own = dict(self.files)
+        with open(os.path.join(REPO, "catalog.json"), encoding="utf-8") as f:
+            ports = json.loads(own.get("app/catalog.json") or f.read())["ports"]
+        local = json.loads(own.get("app/catalog.local.json") or '{"ports":[]}')["ports"]
+        by_id = {p["id"]: p["name"] for p in ports + local}
+        return sorted(by_id.values(), key=str.lower)
 
 
 def find_scenarios(names):

@@ -1,20 +1,19 @@
 # A zip with only App/<dir>/ and no shortcut (OpenSWOS): it goes to the Ports folder with a
 # shortcut of our own named after the entry, in its category, and the app's icon as its picture
 press 1 X        # all ports, A-Z
-press 2 R1 / press 3 R1 / press 4 R1          # a page is 13 rows: 3D Pinball... -> index 39
-press 5 UP
-press 6 A        # details: Sensible World of Soccer (index 38, after Risk of Rain)
-press 7 A        # check
-press 8 A       # install
-press 9 A       # yes
-press 10 B       # result
-press 11 B       # details: assets missing
-press 12 B       # all ports
-press 13 B       # exit
+goto 2 "Sensible World of Soccer"
+press 3 A        # details: Sensible World of Soccer
+press 4 A        # check
+press 5 A        # install
+press 6 A        # yes
+press 7 B        # result
+press 8 B        # details: assets missing
+press 9 B        # all ports
+press 10 B       # exit
 timeout 900
 shots every:1
-nonblank 11
-min_frames 13
+nonblank 8
+min_frames 10
 assert_exists Roms/PORTS/Games/OpenSWOS/SWOS.miyoo
 assert_exists Roms/PORTS/Games/OpenSWOS/launch.sh
 assert_exists Roms/PORTS/Games/OpenSWOS/.pm_version

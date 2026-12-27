@@ -79,7 +79,7 @@ The owner's guideline (2026-10-20): Port Manager stays **light, clear and fast**
 6. **Lessons (2026-10-20)**:
    - **Changing `catalog.json`** (an entry added, renamed, moved or removed):
      - update the README's "## Ports" list and the category table in `docs/CATALOG.md` in the same commit;
-     - recheck scenarios that walk the All ports list: they count Downs in A-Z order of names (`strcasecmp`).
+     - scenarios find a port in the All ports list with `goto <frame> "<name>"`, never by counted Downs, so new entries don't shift them.
    - **Scenarios must not pin an upstream version.** Assert what changed (e.g. "no longer the card's 1.1.2"), not "1.1.x": `update_port` broke when miyoo64 released 1.2.0.
    - **Every device fetches `catalog.json` from main.** An entry that needs new program code (a new field) goes public only with the release:
      - test it from `catalog.local.json` on the console;

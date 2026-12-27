@@ -1,20 +1,18 @@
 # A new game folder goes in whole (Frozen Bubble, 3300 files), and its shortcut, shipped only
 # as .notfound, goes in as .port in our category
 press 1 X        # all ports, A-Z
-press 2 DOWN / press 3 DOWN / press 4 DOWN / press 5 DOWN / press 6 DOWN / press 7 DOWN
-press 8 DOWN / press 9 DOWN / press 10 DOWN
-press 11 DOWN / press 12 DOWN
-press 13 A       # details: Frozen Bubble
-press 14 A       # check
-press 15 A       # install
-press 16 A       # yes
-press 17 B       # result
-press 18 B       # details
-press 19 B       # all ports
-press 20 B       # exit
+goto 2 "Frozen Bubble"
+press 3 A        # details: Frozen Bubble
+press 4 A        # check
+press 5 A        # install
+press 6 A        # yes
+press 7 B        # result
+press 8 B        # details
+press 9 B        # all ports
+press 10 B       # exit
 timeout 900
 shots every:1
-min_frames 16
+min_frames 6
 assert_exists "Roms/PORTS/Games/Frozen Bubble/frozen-bubble-sdl2"
 assert_exists "Roms/PORTS/Games/Frozen Bubble/.pm_manifest"
 assert_exists "Roms/PORTS/Shortcuts/Puzzle games/Frozen Bubble.port"

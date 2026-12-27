@@ -5,10 +5,11 @@ press 3 DOWN
 press 4 B        # back to the page
 press 5 B        # list
 press 6 X        # all ports
-press 7 A        # details: 3D Pinball Space Cadet (first in A-Z, not installed)
-press 8 B
+goto 7 "3D Pinball Space Cadet"
+press 8 A        # details: not installed
 press 9 B
 press 10 B
+press 11 B
 shots every:1
 nonblank 1 2 3
-min_frames 8
+min_frames 9

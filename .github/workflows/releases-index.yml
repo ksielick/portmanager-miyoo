@@ -19,7 +19,9 @@ on:
 
 permissions:
   contents: write # the branch
-  actions: write # keeping the schedule on, last step
+  actions: write # keeping the schedule on, starting new-ports.yml
+  pull-requests: read # which new games were offered before
+  issues: read
 
 concurrency:
   group: releases-index
@@ -59,3 +61,24 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/releases-index.yml/enable"
+
+      # new-ports.yml makes a pull request of them, one at a time; each game is offered once
+      - name: Look for new miyoo64 games
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # one is being prepared, or that failed in the last 24 hours
+          if [ "$(gh run list --workflow new-ports.yml --limit 5 --json status,conclusion,createdAt \
+              --jq 'any(.[]; .status != "completed" or (.conclusion == "failure" and (.createdAt | fromdate) > now - 86400))')" = true ]; then
+            echo "new-ports.yml is running, or has just failed"; exit 0
+          fi
+          gh pr list --state all --author app/github-actions --limit 200 --json body,state,headRefName \
+            --jq '.[] | select(.headRefName | startswith("new-ports/"))' > prs.json
+          if [ -n "$(jq -r 'select(.state == "OPEN") | .headRefName' prs.json)" ]; then
+            echo "A pull request with new games is still open"; exit 0
+          fi
+          gh issue list --state all --author app/github-actions --limit 200 --json body --jq '.[]' > issues.json
+          seen=$(jq -r '.body' prs.json issues.json | sed -n 's/^<!-- zips: \([A-Za-z0-9_. -]*\) -->.*/\1/p' | tr '\n' ' ')
+          new=$(python3 tools/new_ports.py find out/releases.json $seen | tr '\n' ' ')
+          echo "new: ${new:-none}"
+          if [ -n "${new// /}" ]; then gh workflow run new-ports.yml --ref main -f zips="$new"; fi
