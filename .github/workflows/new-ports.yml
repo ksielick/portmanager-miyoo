@@ -69,10 +69,11 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          emu="python3 miyoo/emu/miyoo-emu.py run --bin build/miyoo_emu/portmanager_emu"
+          # the scenarios' names come before the options: argparse takes none after them
+          emu="python3 miyoo/emu/miyoo-emu.py run"; bin="--bin build/miyoo_emu/portmanager_emu"
           new=passed; all=passed
-          $emu --out results/new $(ls out/scenarios/*.scn) || new="**failed**"
-          $emu --out results/all || all="**failed**"
+          $emu $(ls out/scenarios/*.scn) $bin --out results/new || new="**failed**"
+          $emu $bin --out results/all || all="**failed**"
           { echo; echo "### Emulator"; echo
             echo "- installing each new game: $new"
             echo "- the usual scenarios with the new catalog: $all"

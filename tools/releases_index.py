@@ -98,27 +98,38 @@ def bullets(changelog):
     return out
 
 
+def others(changelog):
+    """Games the changelog announces ("- New: Rush 2: Extreme Racing USA (USA ROM), ..."), in the catalog or not"""
+    return [m.group(1) for m in re.finditer(r"^- New: ([^(\n]+?)(?:: [^(\n]*)? \(", changelog, re.M)]
+
+
 def about(game, games, heading, text):
     """2: the bullet is about this game, 1: about all of them, 0: about others"""
-    def named(g, where):
-        return re.search(r"(?<![A-Za-z])" + re.escape(g) + r"(?! PAL)(?![A-Za-z])", where)
+    for g in games:  # "Episode I: Racer" is "Episode I Racer", so that its colon doesn't end the lead
+        text = re.sub(re.escape(g).replace("\\ ", ":?\\ "), lambda _: g, text)
 
-    body = re.sub(r"^New: ", "", text)
-    lead = re.split(r": |(?<=\d)\. |\)\. ", body, maxsplit=1)[0]
-    if re.search(r"\bPAL\b|\bEuropean\b", lead):
+    def named(where, version=""):
+        return [g for g in games if re.search(r"(?<![A-Za-z])" + re.escape(g) + r"(?! PAL)(?![A-Za-z])" + version, where)]
+
+    lead = re.split(r": |(?<=\d)\. |\)\. ", re.sub(r"^New: ", "", text), maxsplit=1)[0]
+    if re.match(r"(For people who build|Not in this repository)", lead):
         return 0
-    here = [g for g in games if named(g, lead)]
+    # "Paper Mario PAL 1.0.1" isn't about the American game, "Paper Mario 1.1.12, and its European (PAL) version" is
+    pal = re.search(r"\bPAL\b|\bEuropean\b", lead)
+    here = named(lead, r" \d+\.\d+" if pal else "")
     if "other than" in lead:
         return 0 if game in here else 1
-    if game in here or re.search(re.escape(game) + r" \d+\.\d+\.\d+", text):
+    if game in here or game in named(text, r" \d+\.\d+\.\d+"):
         return 2
-    if here:
+    if here or pal or text.startswith("New: "):
         return 0
     if re.match(r"(Every|Each|All)\b[^:.]*\bgames?\b", lead):
         return 1
-    # no game named: the heading's, else everyone's
-    under = [g for g in games if named(g, heading)]
-    return 1 if not under else 2 if game in under else 0
+    # no game in the lead: the heading's, else those the text names, else everyone's
+    under = named(heading)
+    if under:
+        return 2 if game in under else 0
+    return 1 if game in (named(text) or [game]) else 0
 
 
 def plain(text):
@@ -149,6 +160,7 @@ def per_game(repo, rel, names):
     log = bullets(text or "")
     # as the changelog has them: "Mario Kart 64", "GoldenEye" and "GoldenEye 007"
     short = {f: re.sub(r" \(.*\)$| 007$", "", n) for f, n in names.items()}
+    games = list(dict.fromkeys(list(short.values()) + others(text or "")))
     for a in rel["assets"]:
         game = short.get(a["name"])
         if not game or not a["digest"]:
@@ -166,7 +178,7 @@ def per_game(repo, rel, names):
                 break
             if before and before["digest"] == x["digest"]:
                 continue
-            ranked = sorted(((about(game, list(short.values()), h, b), i, b)
+            ranked = sorted(((about(game, games, h, b), i, b)
                              for i, (h, b) in enumerate(log.get(tag.lstrip("v"), [])) if b), key=lambda r: (-r[0], r[1]))
             entry = "\n".join("- " + plain(b) for rank, _, b in ranked if rank)
             if not entry:
