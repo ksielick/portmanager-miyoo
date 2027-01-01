@@ -231,6 +231,47 @@
       }
     },
     {
+      "id": "miyoo64-cruisnusa",
+      "name": "Cruis'n USA",
+      "category": "Racing",
+      "status": "prerelease",
+      "repo": "mr-finster/miyoo64",
+      "asset": "^CruisnUSA-miyoo\\.zip$",
+      "layout": "app-to-ports",
+      "skip": [
+        "Emus/",
+        "Apps/",
+        "Roms/*(*)/"
+      ],
+      "dir": "Roms/PORTS/Games/CruisnUSA",
+      "backup": [
+        "data/"
+      ],
+      "nobackup": ["data/cusa.z64"],
+      "data": {
+        "rom": {
+          "system": "n64",
+          "name": "Cruis'n USA (USA) (Rev 2)",
+          "formats": [
+            "z64",
+            "v64",
+            "n64"
+          ],
+          "dest": "rom.z64",
+          "sha1": "54a875ee0b482036fa401a6bc2b242699f0259f7",
+          "size": 8388608
+        },
+        "built": [
+          "data/cusa.z64"
+        ]
+      },
+      "get": "Cruis'n USA (USA) (Rev 2) dump as rom.z64 (SHA-1: 54a875ee0b482036fa401a6bc2b242699f0259f7, 8 MB). Save as Roms/PORTS/Games/CruisnUSA/rom.z64. Any .z64, .v64 or .n64 dump works.",
+      "shortcut": {
+        "GameDataFile": "rom.z64",
+        "run": "launch.sh"
+      }
+    },
+    {
       "id": "miyoo64-diddykongracing",
       "name": "Diddy Kong Racing",
       "category": "Racing",
@@ -898,6 +939,47 @@
       }
     },
     {
+      "id": "miyoo64-pokemonstadium",
+      "name": "Pokemon Stadium",
+      "category": "Arcade",
+      "status": "prerelease",
+      "repo": "mr-finster/miyoo64",
+      "asset": "^PokemonStadium-miyoo\\.zip$",
+      "layout": "app-to-ports",
+      "skip": [
+        "Emus/",
+        "Apps/",
+        "Roms/*(*)/"
+      ],
+      "dir": "Roms/PORTS/Games/PokemonStadium",
+      "backup": [
+        "data/"
+      ],
+      "nobackup": ["data/pks.z64"],
+      "data": {
+        "rom": {
+          "system": "n64",
+          "name": "Pokemon Stadium (USA)",
+          "formats": [
+            "z64",
+            "v64",
+            "n64"
+          ],
+          "dest": "rom.z64",
+          "sha1": "ed7bef5a306f88c0a6e96b15e71fee2ef32058f3",
+          "size": 33554432
+        },
+        "built": [
+          "data/pks.z64"
+        ]
+      },
+      "get": "Pokemon Stadium (USA) dump as rom.z64 (SHA-1: ed7bef5a306f88c0a6e96b15e71fee2ef32058f3, 32 MB). Save as Roms/PORTS/Games/PokemonStadium/rom.z64. Any .z64, .v64 or .n64 dump works.",
+      "shortcut": {
+        "GameDataFile": "rom.z64",
+        "run": "launch.sh"
+      }
+    },
+    {
       "id": "miyoo64-quest64",
       "name": "Quest 64",
       "category": "RPG",
@@ -933,6 +1015,167 @@
         ]
       },
       "get": "Quest 64 (USA) dump as rom.z64 (SHA-1: 91b96e938c6d91699057fad91d726ee5a23ce33a, 16 MB). Save as Roms/PORTS/Games/Quest64/rom.z64. Any .z64, .v64 or .n64 dump works.",
+      "shortcut": {
+        "GameDataFile": "rom.z64",
+        "run": "launch.sh"
+      }
+    },
+    {
+      "id": "miyoo64-racer",
+      "name": "Episode I Racer",
+      "category": "Action",
+      "repo": "mr-finster/miyoo64",
+      "asset": "^Racer-miyoo\\.zip$",
+      "layout": "app-to-ports",
+      "skip": [
+        "Emus/",
+        "Apps/",
+        "Roms/*(*)/"
+      ],
+      "dir": "Roms/PORTS/Games/Racer",
+      "backup": [
+        "data/"
+      ],
+      "nobackup": ["data/racer.z64"],
+      "data": {
+        "rom": {
+          "system": "n64",
+          "name": "Star Wars Episode I - Racer (USA)",
+          "formats": [
+            "z64",
+            "v64",
+            "n64"
+          ],
+          "dest": "rom.z64",
+          "sha1": "3542d5597c8a56ea8f5c63bceae97a24c4c08d58",
+          "size": 33554432
+        },
+        "built": [
+          "data/racer.z64"
+        ]
+      },
+      "get": "Star Wars Episode I - Racer (USA) dump as rom.z64 (SHA-1: 3542d5597c8a56ea8f5c63bceae97a24c4c08d58, 32 MB). Save as Roms/PORTS/Games/Racer/rom.z64. Any .z64, .v64 or .n64 dump works.",
+      "shortcut": {
+        "GameDataFile": "rom.z64",
+        "run": "launch.sh"
+      }
+    },
+    {
+      "id": "miyoo64-rush2",
+      "name": "Rush 2",
+      "category": "Racing",
+      "repo": "mr-finster/miyoo64",
+      "asset": "^Rush2-miyoo\\.zip$",
+      "layout": "app-to-ports",
+      "skip": [
+        "Emus/",
+        "Apps/",
+        "Roms/*(*)/"
+      ],
+      "dir": "Roms/PORTS/Games/Rush2",
+      "backup": [
+        "data/"
+      ],
+      "nobackup": ["data/rush2.z64"],
+      "data": {
+        "rom": {
+          "system": "n64",
+          "name": "Rush 2 - Extreme Racing USA (USA)",
+          "formats": [
+            "z64",
+            "v64",
+            "n64"
+          ],
+          "dest": "rom.z64",
+          "sha1": "01b0a31b1accc18061e8c85f6c5edf0dbd79f097",
+          "size": 12582912
+        },
+        "built": [
+          "data/rush2.z64"
+        ]
+      },
+      "get": "Rush 2 - Extreme Racing USA (USA) dump as rom.z64 (SHA-1: 01b0a31b1accc18061e8c85f6c5edf0dbd79f097, 12 MB). Save as Roms/PORTS/Games/Rush2/rom.z64. Any .z64, .v64 or .n64 dump works.",
+      "shortcut": {
+        "GameDataFile": "rom.z64",
+        "run": "launch.sh"
+      }
+    },
+    {
+      "id": "miyoo64-sfrush",
+      "name": "San Francisco Rush",
+      "category": "Racing",
+      "repo": "mr-finster/miyoo64",
+      "asset": "^SFRush-miyoo\\.zip$",
+      "layout": "app-to-ports",
+      "skip": [
+        "Emus/",
+        "Apps/",
+        "Roms/*(*)/"
+      ],
+      "dir": "Roms/PORTS/Games/SFRush",
+      "backup": [
+        "data/"
+      ],
+      "nobackup": ["data/sfrush.z64"],
+      "data": {
+        "rom": {
+          "system": "n64",
+          "name": "San Francisco Rush - Extreme Racing (USA)",
+          "formats": [
+            "z64",
+            "v64",
+            "n64"
+          ],
+          "dest": "rom.z64",
+          "sha1": "cc62539cb30b180c3c7e0aa927786ed061d8d9ab",
+          "size": 8388608
+        },
+        "built": [
+          "data/sfrush.z64"
+        ]
+      },
+      "get": "San Francisco Rush - Extreme Racing (USA) dump as rom.z64 (SHA-1: cc62539cb30b180c3c7e0aa927786ed061d8d9ab, 8 MB). Save as Roms/PORTS/Games/SFRush/rom.z64. Any .z64, .v64 or .n64 dump works.",
+      "shortcut": {
+        "GameDataFile": "rom.z64",
+        "run": "launch.sh"
+      }
+    },
+    {
+      "id": "miyoo64-starcraft64",
+      "name": "StarCraft 64",
+      "category": "Strategy",
+      "status": "prerelease",
+      "repo": "mr-finster/miyoo64",
+      "asset": "^StarCraft64-miyoo\\.zip$",
+      "layout": "app-to-ports",
+      "skip": [
+        "Emus/",
+        "Apps/",
+        "Roms/*(*)/"
+      ],
+      "dir": "Roms/PORTS/Games/StarCraft64",
+      "backup": [
+        "data/"
+      ],
+      "nobackup": ["data/sc64.z64"],
+      "data": {
+        "rom": {
+          "system": "n64",
+          "name": "StarCraft 64 (USA)",
+          "formats": [
+            "z64",
+            "v64",
+            "n64"
+          ],
+          "dest": "rom.z64",
+          "sha1": "a36d91b5aac7bb95df0d7de5f9814f5270e25c2b",
+          "size": 33554432
+        },
+        "built": [
+          "data/sc64.z64"
+        ]
+      },
+      "get": "StarCraft 64 (USA) dump as rom.z64 (SHA-1: a36d91b5aac7bb95df0d7de5f9814f5270e25c2b, 32 MB). Save as Roms/PORTS/Games/StarCraft64/rom.z64. Any .z64, .v64 or .n64 dump works.",
       "shortcut": {
         "GameDataFile": "rom.z64",
         "run": "launch.sh"
