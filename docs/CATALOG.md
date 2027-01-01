@@ -81,13 +81,13 @@ Categories (Onion's names, plus RPG; confirmed by the owner 2026-10-17; Sports a
 
 | Category | Games |
 |---|---|
-| Racing | Mario Kart 64, Mario Kart 64 (mr-finster), Diddy Kong Racing, F-Zero X, Wave Race 64 |
+| Racing | Mario Kart 64, Mario Kart 64 (mr-finster), Diddy Kong Racing, F-Zero X, Wave Race 64, Cruis'n USA, Episode I Racer, Rush 2, San Francisco Rush |
 | FPS | Quake, Quake II, Doom 64, GoldenEye 007, Perfect Dark, Hexen II |
 | Platform | Super Mario 64, Banjo-Kazooie, Kirby 64, Yoshi's Story, Tomb Raider, Cave Story (NXEngine), Prehistorik (1991), Spelunky Classic, Mr. Rescue |
 | Action | Ocarina of Time, Zelda - Ocarina of Time (cacuracaptors), Majora's Mask, Mega Man 64, Star Fox 64, Super Smash Bros., Risk of Rain, C-Dogs, OpenTyrian |
 | RPG | Fallout, Fallout 2, Paper Mario, Quest 64, Mines of Moria, Monk Tower |
-| Arcade | 3D Pinball Space Cadet, Mario Party 3, SkiFree, Tennis Vs Zombies |
-| Strategy | Plants vs. Zombies |
+| Arcade | 3D Pinball Space Cadet, Mario Party 3, SkiFree, Tennis Vs Zombies, Pokemon Stadium |
+| Strategy | Plants vs. Zombies, StarCraft 64 |
 | Simulation | Harvest Moon 64 (added with the owner's OK, 2026-10-20), Pilotwings 64, Pokemon Snap |
 | Sports | Sensible World of Soccer (OpenSWOS; the category added with the owner's OK, 2026-11-23) |
 | Puzzle games | Frozen Bubble, Panel Attack, Wizznic, Dinothawr, Zuma Deluxe, Dr. Mario 64, The New Tetris |
@@ -112,7 +112,7 @@ Categories (Onion's names, plus RPG; confirmed by the owner 2026-10-17; Sports a
 
 ## New miyoo64 games: a pull request by itself (2026-12-27)
 
-`releases-index.yml` looks every half hour for zips in mr-finster/miyoo64's latest release that no
+`releases-index.yml` looks several times a day for zips in mr-finster/miyoo64's latest release that no
 entry's `asset` takes (European versions and `Miyoo64-all` aside) and starts `new-ports.yml`. That
 runs `tools/new_ports.py`, installs each new game in the emulator, runs the usual scenarios with the
 new catalog, and opens a pull request. **Merging it publishes the games** (every device reads

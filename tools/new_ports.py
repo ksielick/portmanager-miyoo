@@ -33,7 +33,7 @@ LEFT_OUT = re.compile(r"PAL-miyoo\.zip$|^Miyoo64-all-")
 GUESS = "Action"
 CATEGORIES = {
     "Racing": "1080 Snowboarding, 1080 TenEighty Snowboarding, Beetle Adventure Racing, Cruis'n Exotica, "
-              "Cruis'n USA, Cruis'n World, Diddy Kong Racing, Excitebike 64, Extreme-G, Extreme-G 2, F-Zero X, "
+              "Cruis'n USA, Cruis'n World, Diddy Kong Racing, Episode I Racer, Excitebike 64, Extreme-G, Extreme-G 2, F-Zero X, "
               "Hot Wheels Turbo Racing, LEGO Racers, Mario Kart 64, Mickey's Speedway USA, Ridge Racer 64, "
               "San Francisco Rush, Rush 2, San Francisco Rush 2049, Snowboard Kids, Snowboard Kids 2, "
               "Star Wars Episode I Racer, Top Gear Rally, Wave Race 64, Wipeout 64",
@@ -121,8 +121,9 @@ class Source:
         self.readme = get(self.raw + "README.md").decode("utf-8", "replace")
 
     def beta(self, title):
-        return any(re.match(r"\|\s*" + re.escape(title) + r"\s*\|[^|]*\bBeta\b", line)
-                   for line in self.readme.splitlines())
+        # his table can have a longer name: "Star Wars Episode I: Racer", "Rush 2: Extreme Racing USA"
+        return any(plain(title) in plain(line.split("|")[1]) and re.search(r"\bBeta\b", line.split("|")[2])
+                   for line in self.readme.splitlines() if re.match(r"\|[^|]+\|[^|]+\|", line))
 
 
 def make(zip_name, data, source, others):

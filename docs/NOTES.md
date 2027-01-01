@@ -7,14 +7,27 @@ Newest first within each section. Plan: `PLAN.md`; catalog format: `CATALOG.md`.
 The agent that ends a session rewrites this section (rules: the `handheld-ports` skill,
 "Working alongside the other agent").
 
-- Updated: 2026-12-27, claude (v1.2.16: updates and notes per game)
+- Updated: 2027-01-01, claude (miyoo64 1.8.0: six new games, pull request #2)
 - Branch: `main`
-- In progress: nothing. v1.2.16 (updates and notes per game) is released
+- In progress: nothing; v1.2.16 is the latest release and works on the console (owner, 2026-12-27)
 - Uncommitted files left in the working tree: none
 - Review wanted: nothing
-- v1.2.16 works on the console (owner, 2026-12-27)
-- Next step: when mr-finster's next new game comes, check that its pull request opens. The right ROMs
-  of the nine miyoo64 games are in their folders on the card
+- Next step: try the six games of 1.8.0 on the console (only installed in the emulator so far)
+
+## miyoo64 1.8.0: the first real pull request (2027-01-01)
+
+- The automation worked: 1.8.0 came out at 11:24 UTC, pull request #2 with Cruis'n USA, Pokemon Stadium,
+  Episode I Racer, Rush 2, San Francisco Rush and StarCraft 64 was there at 11:51. What it got wrong, fixed:
+  - "installing each new game: failed": the scenarios' names came after the options and argparse refused them,
+    so nothing had run. All six install.
+  - Episode I Racer was "Action", and three games lacked Beta: the author's table has longer names
+    ("Star Wars Episode I: Racer", "Rush 2: Extreme Racing USA").
+  - The name stays "Episode I Racer": the zip's picture has it, and Onion finds a picture by the name.
+- Notes per game: every game also got the other games' "New: ..." bullets, and bullets for "<game>, and its
+  European (PAL) version" were lost. Now games the changelog announces count as known names, and a bullet
+  without a game in its lead goes only to those its text names.
+- GitHub runs the schedule (:07, :37) only every 4 to 8 hours, so the texts no longer say "half hour".
+- alondero has AeroGauge and Automobili Lamborghini in his own repos; not in the catalog.
 
 ## Updates and notes per game (2026-12-27, for v1.2.16)
 
